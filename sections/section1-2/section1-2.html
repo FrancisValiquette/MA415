@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numbers — The Integers and Mathematical Induction</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <style>
+    /* Small semantic additions for the environments in the source file. */
+    .axiom, .proposition { margin: 1.5rem 0; }
+    .axiom::before {
+      content: "Axiom (Well-Ordering Principle). ";
+      color: blue; font-weight: bold;
+    }
+    .proposition::before {
+      content: "Proposition. ";
+      color: blue; font-weight: bold;
+    }
+    .principle { margin: 1rem 0; }
+    .principle strong { color: blue; }
+    .proof { margin-top: .6rem; }
+    .proof::before { color: magenta; }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Numbers</h1>
+    <h2>1.2 The Integers and Mathematical Induction</h2>
+
+    <div class="axiom">
+      Every nonempty set \(S\) of natural numbers
+      \[
+        S \subset \mathbb{N} = \{1,2,3,\ldots\}
+      \]
+      has a least element, i.e.
+      \[
+        \exists c\in S\text{ such that } c\leq n,\ \forall n \in S.
+      \]
+    </div>
+
+    <p class="principle">
+      <strong>Principle of Mathematical Induction:</strong>
+      Let \(P(n)\) be a proposition about the natural numbers. Assume that
+    </p>
+    <ol>
+      <li>\(P(1)\) is true; and</li>
+      <li>if \(P(n)\) is true for some fixed integer \(n\), then \(P(n+1)\) is also true.</li>
+    </ol>
+    <p>Then \(P(n)\) is true for all natural numbers.</p>
+
+    <div class="proof">
+      We show the Principle of Mathematical Induction using a proof by contradiction.
+      Thus, we assume that \(P(n)\) is not true for all natural numbers. Let \(S\)
+      be the set of positive integers \(n\) for which \(P(n)\) is false, then
+      \(S\neq \emptyset\). By the Well-Ordering Principle, \(S\) has a least
+      positive integer \(m\). By the first hypothesis, \(m\neq 1\). Thus \(m>1\)
+      and \(m-1\) is a positive integer. But \(m-1\notin S\), thus \(P(m-1)\)
+      is true. By the second hypothesis, because \(P(m-1)\) is true, \(P(m)\)
+      is true and so \(m \notin S\), which is a contradiction.
+    </div>
+
+    <div class="proposition">
+      For every positive integer \(n\),
+      \[
+        \sum_{k=1}^n k = 1+2+3+\cdots+n = \frac{n(n+1)}{2}.
+      \]
+    </div>
+
+    <div class="proof">
+      We will prove the proposition using the Principle of Mathematical Induction.
+      Let \(P(n)\) stand for
+      \[
+        1+2+\cdots+n = \frac{n(n+1)}{2}.
+      \]
+      We first check that \(P(1)\) is true:
+      \[
+        1 = \frac{1(1+1)}{2}.
+      \]
+      Now, assume that \(P(n)\) is true for a particular natural number \(n\).
+      Then for \(n+1\), we have
+      \[
+      \begin{aligned}
+        1+2+3+\cdots +(n+1)
+          &= (1+2+3+\cdots+n) + (n+1) \\
+          &= \frac{n(n+1)}{2} + (n+1)
+             \qquad \text{since } P(n) \text{ is true}\\
+          &= \frac{n(n+1)}{2} + \frac{2(n+1)}{2}\\
+          &= \frac{(n+2)(n+1)}{2}.
+      \end{aligned}
+      \]
+      This shows that \(P(n+1)\) is true. By the Principle of Mathematical
+      Induction, \(1+2+\cdots+n = \dfrac{n(n+1)}{2}\) is true for all natural
+      numbers \(n\).
+    </div>
+    
+  </main>
+</body>
+</html>
