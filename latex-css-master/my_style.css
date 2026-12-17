@@ -5,6 +5,11 @@
  * Licensed under MIT (https://github.com/vincentdoerig/latex-css/blob/master/LICENSE)
 */
 
+/* MathJax v3 / v4 (CommonHTML & SVG) */
+mjx-container {
+  font-weight: normal !important;
+}
+
 @font-face {
   font-family: 'Latin Modern';
   font-style: normal;
