@@ -5,7 +5,7 @@
  * Licensed under MIT (https://github.com/vincentdoerig/latex-css/blob/master/LICENSE)
 */
 
-/* MathJax v3 / v4 (CommonHTML & SVG) */
+/* Prevent math symbols to be bolded in MathJax v3 / v4 (CommonHTML & SVG) */
 mjx-container {
   font-weight: normal !important;
 }
