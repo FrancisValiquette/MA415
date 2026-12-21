@@ -557,6 +557,21 @@ dl dd {
   font-style: normal;
 }
 
+.definition-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.definition-ast::before {
+  content: 'Definition.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.definition-ast[title]:not([title=""])::before {
+  content: "Definition (" attr(title) ").";
+}
+
 /* Axiom */
 .axiom-ast {
   display: block;
@@ -568,6 +583,26 @@ dl dd {
   font-weight: bold;
   font-style: normal;
   color: blue;
+}
+
+.axiom-ast[title]:not([title=""])::before {
+  content: "Axiom (" attr(title) ").";
+}
+
+/* Proposition */
+.proposition-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.proposition-ast::before {
+  content: 'Proposition.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.proposition-ast[title]:not([title=""])::before {
+  content: "Proposition (" attr(title) ").";
 }
 
 /* Center align author name, use small caps and add vertical spacing  */

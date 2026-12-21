@@ -5,20 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Numbers — The Integers and Mathematical Induction</title>
   <link rel="stylesheet" href="../../latex-css-master/my_style.css">
-  <style>
-    /* Small semantic additions for the environments in the source file. */
-    .axiom, .proposition { margin: 1.5rem 0; }
-    .axiom::before {
-      content: "Axiom (Well-Ordering Principle). ";
-      color: blue; font-weight: bold;
-    }
-    .proposition::before {
-      content: "Proposition. ";
-      color: blue; font-weight: bold;
-    }
-    .principle { margin: 1rem 0; }
-    .principle strong { color: blue; }
-  </style>
   <script>
     window.MathJax = {
       tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}
@@ -31,7 +17,7 @@
     <h1>Numbers</h1>
     <h2>1.2 The Integers and Mathematical Induction</h2>
 
-    <div class="axiom">
+    <div class="axiom-ast" title="Well-Ordering Principle">
       Every nonempty set \(S\) of natural numbers
       \[
         S \subset \mathbb{N} = \{1,2,3,\ldots\}
@@ -42,10 +28,8 @@
       \]
     </div>
 
-    <p class="principle">
-      <strong>Principle of Mathematical Induction:</strong>
-      Let \(P(n)\) be a proposition about the natural numbers. Assume that
-    </p>
+    <span style="color: blue;"><strong>Principle of Mathematical Induction:</strong></span>
+    Let \(P(n)\) be a proposition about the natural numbers. Assume that
     <ol>
       <li>\(P(1)\) is true; and</li>
       <li>if \(P(n)\) is true for some fixed integer \(n\), then \(P(n+1)\) is also true.</li>
@@ -63,7 +47,7 @@
       is true and so \(m \notin S\), which is a contradiction.
     </div>
 
-    <div class="proposition">
+    <div class="proposition-ast">
       For every positive integer \(n\),
       \[
         \sum_{k=1}^n k = 1+2+3+\cdots+n = \frac{n(n+1)}{2}.
@@ -97,9 +81,6 @@
       numbers \(n\).
     </div>
     
-    <div class="axiom-ast">
-      Test
-    </div>
   </main>
 </body>
 </html>
