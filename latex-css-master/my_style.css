@@ -528,11 +528,12 @@ dl dd {
 .proof {
   display: block;
   margin: 12px 0;
+  margin-top: .6rem;
   font-style: normal;
   position: relative;
 }
 .proof::before {
-  content: 'Proof. ' attr(title);
+  content: 'Proof. ';
   color: magenta;
   font-style: italic;
 }
