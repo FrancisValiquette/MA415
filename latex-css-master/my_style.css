@@ -564,7 +564,7 @@ dl dd {
   font-style: normal;
 }
 .axiom-ast::before {
-  content: 'Axiom .';
+  content: 'Axiom.';
   font-weight: bold;
   font-style: normal;
   color: blue;
