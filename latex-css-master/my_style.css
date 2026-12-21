@@ -528,12 +528,11 @@ dl dd {
 .proof {
   display: block;
   margin: 12px 0;
-  margin-top: .6rem;
   font-style: normal;
   position: relative;
 }
 .proof::before {
-  content: 'Proof. ';
+  content: 'Proof.';
   color: magenta;
   font-style: italic;
 }
@@ -559,16 +558,16 @@ dl dd {
 }
 
 /* Axiom */
-.axiom {
-  counter-increment: axiom;
+.axiom* {
   display: block;
   margin: 12px 0;
   font-style: normal;
 }
-.axiom::before {
-  content: 'Axiom ' counter(axiom) '. ';
+.axiom*::before {
+  content: 'Axiom .';
   font-weight: bold;
   font-style: normal;
+  color: blue;
 }
 
 /* Center align author name, use small caps and add vertical spacing  */
