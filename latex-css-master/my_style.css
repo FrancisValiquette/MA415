@@ -558,12 +558,12 @@ dl dd {
 }
 
 /* Axiom */
-.axiom* {
+.axiom-ast {
   display: block;
   margin: 12px 0;
   font-style: normal;
 }
-.axiom*::before {
+.axiom-ast::before {
   content: 'Axiom .';
   font-weight: bold;
   font-style: normal;
