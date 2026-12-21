@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supremum and Infimum</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h2>1.5 Supremum and Infimum (Part 1)</h2>
+
+<div class="definition-ast">
+Let \(S\subset \mathbb{R}\).  A number \(M\) is an {\bf upper bound} of \(S\) iff
+\[
+x\leq M\qquad \forall x \in S.
+\]
+The set \(S\) is {\bf bounded above} iff it has an upper bound.
+</div>
+
+<div class="definition-ast">
+The number \(M_0\) is a {\bf least upper bound} of \(S\) iff
+\begin{enumerate}
+\item \(M_0\) is an upper bound of \(S\), and
+\item \(M_0\leq M\) for any upper bound \(M\) of \(S\).
+\end{enumerate}
+</div>
+
+The least upper bound of \(S\) is also called the {\bf supremum} of \(S\).  We write
+\[
+M_0 = \sup S.
+\]
+
+<div class="example-ast"> 
+For \([0,1]\) and \((0,1)\), we have
+\[
+\sup[0,1] = \sup(0,1) = 1.
+\]
+Note, \(1\in [0,1]\) but \(1\notin (0,1)\).
+</div>
+
+In general, the \(\sup S\) does not have to be an element of \(S\)!
+
+<div class="theorem-ast" title="Uniqueness">
+A set \(S\) can have at most one least upper bound.
+</div>
+
+<div class="proof">
+Let \(M_0\) and \(M_1\) be two least upper bounds of \(S\). We show that \(M_0=M_1\).  Since \(M_1\) is an upper bound and \(M_0\) is a least upper bound
+\begin{equation}\label{least upper bound uniqueness 1}
+M_0\leq M_1.
+\end{equation}
+Similarly, since \(M_0\) is an upper bound and \(M_1\) is a least upper bound
+\begin{equation}\label{least upper bound uniqueness 2}
+M_1 \leq M_0.
+\end{equation}
+Combining \eqref{least upper bound uniqueness 1} and \eqref{least upper bound uniqueness 2}, we conclude that $M_0=M_1$.
+</div>
+
+<div class="axiom-ast" title="Least Upper Bound Axiom">
+If a nonempty set \(S\) is bounded above, then \(\sup S\) exists and \(\sup S < \infty\).
+</div>
+
+<div class="definition-ast">
+Let \(S\subset \mathbb{R}\). A number \(m\) is a {\bf lower bound} of \(S\) iff
+\[
+x\geq m \qquad \forall x\in S.
+\]
+The set \(S\) is {\bf bounded below} iff it has a lower bound.
+</div>
+
+<div class="definition-ast">
+The number \(m_0\) is a {\bf greatest lower bound} of \(S\) iff
+<ol>
+</ol>
+<li>\(m_0\) is a lower bound of \(S\), and </li> 
+<li>\(m_0\geq m\) for any lower bound \(m\) of \(S\).</li> 
+</ol>
+</div>
+
+The greatest lower bound of \(S\) is also called the {\bf infimum} of \(S\).  We write
+\[
+m_0 = \inf S.
+\]
+
+\begin{corollary*}[{\bf Uniqueness}]\label{uniqueness - greatest lower bound}
+A set \(S\) can have at most one greatest lower bound.
+\end{corollary*}
+
+<div class="lemma-ast">
+Let
+\[
+-S = \{-s: s\in S\}
+\]
+then
+\[
+\inf S = -\sup(-S).
+\]
+</div>
+
+
+<div class="proof">
+{\bf Homework problem?}
+</div>
+
+\begin{corollary*}
+If a nonempty set \(S\) is bounded below, then \(\inf S\) exists.
+\end{corollary*}
+    
+  </main>
+</body>
+</html>
