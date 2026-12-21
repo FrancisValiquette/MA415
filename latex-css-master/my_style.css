@@ -498,7 +498,7 @@ dl dd {
   text-align: center;
 }
 
-/* Theorem */
+/* Numbered Theorem */
 .theorem {
   counter-increment: theorem;
   display: block;
@@ -511,7 +511,23 @@ dl dd {
   font-style: normal;
 }
 
-/* Lemma */
+/* Unnumbered Theorem */
+.theorem-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.theorem-ast::before {
+  content: 'Theorem.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.theorem-ast[title]:not([title=""])::before {
+  content: "Theorem (" attr(title) ").";
+}
+
+/* Numbered Lemma */
 .lemma {
   counter-increment: theorem;
   display: block;
@@ -522,6 +538,84 @@ dl dd {
   content: 'Lemma ' counter(theorem) '. ';
   font-weight: bold;
   font-style: normal;
+}
+
+/* Unnumbered Lemma */
+.lemma-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.lemma-ast::before {
+  content: 'Lemma.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.lemma-ast[title]:not([title=""])::before {
+  content: "Lemma (" attr(title) ").";
+}
+
+/* Numbered Definition */
+.definition {
+  counter-increment: theorem;
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.definition::before {
+  content: 'Definition ' counter(theorem) '. ';
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* Unnumbered Definition */
+.definition-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.definition-ast::before {
+  content: 'Definition.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.definition-ast[title]:not([title=""])::before {
+  content: "Definition (" attr(title) ").";
+}
+
+/* Unnumbered Axiom */
+.axiom-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.axiom-ast::before {
+  content: 'Axiom.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+
+.axiom-ast[title]:not([title=""])::before {
+  content: "Axiom (" attr(title) ").";
+}
+
+/* Unnumbered Proposition */
+.proposition-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.proposition-ast::before {
+  content: 'Proposition.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.proposition-ast[title]:not([title=""])::before {
+  content: "Proposition (" attr(title) ").";
 }
 
 /* Proof */
@@ -544,66 +638,42 @@ dl dd {
   bottom: -2px;
 }
 
-/* Definition */
-.definition {
-  counter-increment: definition;
+/* Unnumbered Example */
+.example-ast {
   display: block;
   margin: 12px 0;
   font-style: normal;
 }
-.definition::before {
-  content: 'Definition ' counter(definition) '. ';
-  font-weight: bold;
-  font-style: normal;
-}
-
-.definition-ast {
-  display: block;
-  margin: 12px 0;
-  font-style: normal;
-}
-.definition-ast::before {
-  content: 'Definition.';
+.example-ast::before {
+  content: 'Example.';
   font-weight: bold;
   font-style: normal;
   color: blue;
 }
-.definition-ast[title]:not([title=""])::before {
-  content: "Definition (" attr(title) ").";
+.example-ast[title]:not([title=""])::before {
+  content: "Example (" attr(title) ").";
 }
 
-/* Axiom */
-.axiom-ast {
+/* Solution */
+.solution {
   display: block;
   margin: 12px 0;
   font-style: normal;
+  position: relative;
 }
-.axiom-ast::before {
-  content: 'Axiom.';
-  font-weight: bold;
-  font-style: normal;
-  color: blue;
+.solution::before {
+  content: 'Solution.';
+  color: green;
+  font-style: italic;
+}
+.solution::after {
+  content: '◆';
+  filter: var(--proof-symbol-filter);
+  position: absolute;
+  right: -12px;
+  bottom: -2px;
 }
 
-.axiom-ast[title]:not([title=""])::before {
-  content: "Axiom (" attr(title) ").";
-}
-
-/* Proposition */
-.proposition-ast {
-  display: block;
-  margin: 12px 0;
-  font-style: normal;
-}
-.proposition-ast::before {
-  content: 'Proposition.';
-  font-weight: bold;
-  font-style: normal;
-  color: blue;
-}
-.proposition-ast[title]:not([title=""])::before {
-  content: "Proposition (" attr(title) ").";
-}
 
 /* Center align author name, use small caps and add vertical spacing  */
 .author {
