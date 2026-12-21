@@ -533,6 +533,7 @@ dl dd {
 }
 .proof::before {
   content: 'Proof. ' attr(title);
+  color: magenta;
   font-style: italic;
 }
 .proof::after {
