@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Real Numbers</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h2>1.3 The Real Numbers</h2>
+
+<a href="https://monmouth.desire2learn.com/d2l/le/content/275979/viewContent/3086276/View">Field Axioms</a>
+
+<div class="example-ast">
+Show, using the field axioms, that if \(x+y=x+z\), then \(y=z\).
+</div>
+
+<div class="proof">
+Suppose that \(x+y=x+z\).  Then
+\[
+y = y+0 = y+(x+(-x)) = (y+x)+(-x) = (z+x)+(-x) = z+(x+(-x)) = z+0 = z.
+\]
+</div>
+
+<a href="https://monmouth.desire2learn.com/d2l/le/content/275979/viewContent/3086277/View">Order Axioms</a>
+
+<div class="example-ast">
+Show, using the order axioms, that if \(0\leq x\leq y\), then \(\sqrt{x}\leq \sqrt{y}\).
+</div>
+
+</div class="proof">
+We show this statement by cases.
+<dl class="cases">
+
+  <dt>Case 1 (\(\bm{x=0}\)):</dt>
+  <dd>
+    When \(x=0\), we have \(0\leq y\) and
+    \(0 \leq \sqrt{y}\), thus the result holds.
+  </dd>
+
+  <dt>Case 2 (\(\bm{x>0}\)):</dt>
+  <dd>
+    In this case, \(0<x\leq y\). We show that
+    \(\sqrt{x}\leq \sqrt{y}\) using a proof by contradiction.
+    The negation is
+    \[
+      0<x\leq y \qquad\text{and}\qquad
+      \sqrt{x}>\sqrt{y}.
+    \]
+    Then
+    \[
+      x = \sqrt{x}\sqrt{x}
+      > \sqrt{y}\sqrt{x}
+      > \sqrt{y}\sqrt{y} = y,
+    \]
+    which contradicts the assumption that \(x\leq y\).
+  </dd>
+
+</dl>
+</div>
+
+
+<div class="definition-ast">
+The {\bf absolute value function} is
+\[
+|x| = \begin{cases}
+\hspace{0.4cm} x &\text{ if \(x\geq 0\)}\\
+-x &\text{ if \(x<0\)}.
+\end{cases}
+\]
+</div>
+
+<strong>Geometric interpretation</strong>: \(|x-y|\) computes the {\bf distance} between the numbers \(x\) and \(y\).
+
+<div class="proposition-ast">
+For all \(x,y\in \mathbb{R}\),
+\begin{enumerate}
+\item \(|xy| = |x| |y|\)
+\item ({\bf Triangle Inequality}) \(|x+y|\leq |x|+|y|\)
+\end{enumerate}
+</div>
+
+<div class="proof">
+We prove the triangle inequality.  Let \(x,y\in \mathbb{R}\) and consider
+\[
+|x+y|^2 = (x+y)^2 = x^2+2xy+y^2 = |x|^2+2xy + |y|^2 \leq |x|^2 + 2|x||y|+|y|^2 = (|x|+|y|)^2
+\]
+Taking the square root yields \(|x+y| \leq |x|+|y|\).
+</div>
+    
+  </main>
+</body>
+</html>
