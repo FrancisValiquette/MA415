@@ -907,3 +907,23 @@ h5,
 h6 {
   margin-bottom: 0.8rem;
 }
+
+.cases {
+  margin-left: 1.5em;
+}
+
+.cases dt {
+  font-weight: bold;
+  display: inline;
+}
+
+.cases dd {
+  display: inline;
+  margin-left: 0;
+}
+
+.cases dd::after {
+  content: "";
+  display: block;
+  margin-bottom: 0.8em;
+}
