@@ -527,6 +527,38 @@ dl dd {
   content: "Theorem (" attr(title) ").";
 }
 
+/* Unnumbered Corollary */
+.corollary-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.corollary-ast::before {
+  content: 'Corollary.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.corollary-ast[title]:not([title=""])::before {
+  content: "Corollary (" attr(title) ").";
+}
+
+/* Unnumbered Lemma */
+.lemma-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.lemma-ast::before {
+  content: 'Lemma.';
+  font-weight: bold;
+  font-style: normal;
+  color: blue;
+}
+.lemma-ast[title]:not([title=""])::before {
+  content: "Lemma (" attr(title) ").";
+}
+
 /* Numbered Lemma */
 .lemma {
   counter-increment: theorem;

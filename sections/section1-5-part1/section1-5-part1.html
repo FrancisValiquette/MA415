@@ -6,28 +6,29 @@
   <title>Supremum and Infimum</title>
   <link rel="stylesheet" href="../../latex-css-master/my_style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script src="../../latex-css-master/mathjax-config.js"></script>
 </head>
 <body>
   <main>
     <h2>1.5 Supremum and Infimum (Part 1)</h2>
 
 <div class="definition-ast">
-Let \(S\subset \mathbb{R}\).  A number \(M\) is an {\bf upper bound} of \(S\) iff
+Let \(S\subset \mathbb{R}\).  A number \(M\) is an <strong>upper bound</strong> of \(S\) iff
 \[
 x\leq M\qquad \forall x \in S.
 \]
-The set \(S\) is {\bf bounded above} iff it has an upper bound.
+The set \(S\) is <strong>bounded above</strong> iff it has an upper bound.
 </div>
 
 <div class="definition-ast">
-The number \(M_0\) is a {\bf least upper bound} of \(S\) iff
-\begin{enumerate}
-\item \(M_0\) is an upper bound of \(S\), and
-\item \(M_0\leq M\) for any upper bound \(M\) of \(S\).
-\end{enumerate}
+The number \(M_0\) is a <strong>least upper bound</strong> of \(S\) iff
+<ol>
+  <li>\(M_0\) is an upper bound of \(S\), and</li>
+  <li>\(M_0\leq M\) for any upper bound \(M\) of \(S\).</li>
+</ol>
 </div>
 
-The least upper bound of \(S\) is also called the {\bf supremum} of \(S\).  We write
+The least upper bound of \(S\) is also called the <strong>supremum</strong> of \(S\).  We write
 \[
 M_0 = \sup S.
 \]
@@ -55,7 +56,7 @@ Similarly, since \(M_0\) is an upper bound and \(M_1\) is a least upper bound
 \begin{equation}\label{least upper bound uniqueness 2}
 M_1 \leq M_0.
 \end{equation}
-Combining \eqref{least upper bound uniqueness 1} and \eqref{least upper bound uniqueness 2}, we conclude that $M_0=M_1$.
+Combining \eqref{least upper bound uniqueness 1} and \eqref{least upper bound uniqueness 2}, we conclude that \(M_0=M_1\).
 </div>
 
 <div class="axiom-ast" title="Least Upper Bound Axiom">
@@ -63,15 +64,15 @@ If a nonempty set \(S\) is bounded above, then \(\sup S\) exists and \(\sup S < 
 </div>
 
 <div class="definition-ast">
-Let \(S\subset \mathbb{R}\). A number \(m\) is a {\bf lower bound} of \(S\) iff
+Let \(S\subset \mathbb{R}\). A number \(m\) is a <strong>lower bound</strong> of \(S\) iff
 \[
 x\geq m \qquad \forall x\in S.
 \]
-The set \(S\) is {\bf bounded below} iff it has a lower bound.
+The set \(S\) is <strong>bounded below</strong> iff it has a lower bound.
 </div>
 
 <div class="definition-ast">
-The number \(m_0\) is a {\bf greatest lower bound} of \(S\) iff
+The number \(m_0\) is a <strong>greatest lower bound</strong> of \(S\) iff
 <ol>
 </ol>
 <li>\(m_0\) is a lower bound of \(S\), and </li> 
@@ -79,14 +80,14 @@ The number \(m_0\) is a {\bf greatest lower bound} of \(S\) iff
 </ol>
 </div>
 
-The greatest lower bound of \(S\) is also called the {\bf infimum} of \(S\).  We write
+The greatest lower bound of \(S\) is also called the <strong>infimum</strong> of \(S\).  We write
 \[
 m_0 = \inf S.
 \]
 
-\begin{corollary*}[{\bf Uniqueness}]\label{uniqueness - greatest lower bound}
+<div class="corollary-ast" title="Uniqueness">
 A set \(S\) can have at most one greatest lower bound.
-\end{corollary*}
+</div>
 
 <div class="lemma-ast">
 Let
@@ -101,12 +102,12 @@ then
 
 
 <div class="proof">
-{\bf Homework problem?}
+<strong>Homework problem?</strong>
 </div>
 
-\begin{corollary*}
+<div class="corollary-ast">
 If a nonempty set \(S\) is bounded below, then \(\inf S\) exists.
-\end{corollary*}
+</div>
     
   </main>
 </body>
