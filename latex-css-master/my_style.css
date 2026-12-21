@@ -556,6 +556,19 @@ dl dd {
   font-style: normal;
 }
 
+/* Axiom */
+.axiom {
+  counter-increment: axiom;
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.axiom::before {
+  content: 'Axiom ' counter(axiom) '. ';
+  font-weight: bold;
+  font-style: normal;
+}
+
 /* Center align author name, use small caps and add vertical spacing  */
 .author {
   margin: 0.85rem 0;
