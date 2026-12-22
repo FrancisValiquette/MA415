@@ -11,7 +11,63 @@
   <main>
     <h2>1.3 The Real Numbers</h2>
 
-<a href="https://monmouth.desire2learn.com/d2l/le/content/275979/viewContent/3086276/View">Field Axioms</a>
+<div class="definition-ast">
+A <strong>field</strong> \(\mathbb{F}\) is a set of objects for which an <strong>addition</strong> \(a+b\), 
+and a <strong>multiplication</strong> \(ab\) are defined satisfying the following rules:
+
+<dl class="cases">
+
+  <dt>F1 (Commutative Laws):</dt>
+  <dd>
+  \begin{align*}
+  a+b &= b+a \\
+  ab &= ba
+  \end{align*}
+  </dd>
+
+  <dt>F2 (Associative Laws):</dt>
+  <dd>
+  \begin{align*}
+  (a+b) + c &= a + (b+c) \\
+  (ab)c &= a(bc)
+  \end{align*}
+  </dd>
+
+  <dt>F3 (Distributive Law):</dt>
+  <dd>
+  \[
+  a(b+c) = ab+ac
+  \]
+  </dd>
+
+  <dt>F4 (Zero and one):</dt>
+  <dd>There are two distinct elements of \(\mathbb{F}\), denoted by 0 and 1, such that
+  \[
+  a\cdot 1 = a 
+  \]
+  and 
+  \[
+  a+0 = a
+  \]
+  for every \(a\in \mathbb{F}\).
+</dd>
+
+  <dt>F5 (Negative and Inverse):</dt>
+  <dd>For every \(a\in \mathbb{F}\), there is an element $-a$ such that 
+\[
+a+(-a) = 0.
+\]
+For every \(a\neq 0\) in \(\mathbb{F}\), there is an element \(a^{-1}=\frac{1}{a}\), called the {\bf inverse} of \(a\), such that
+\[
+aa^{-1} = 1.
+\]
+</dd>
+</dl>
+</div>
+
+<div class="axiom-ast">
+The set \(\mathbb{R}\) of real numbers is a field.
+</div>
 
 <div class="example-ast">
 Show, using the field axioms, that if \(x+y=x+z\), then \(y=z\).
@@ -24,7 +80,38 @@ y = y+0 = y+(x+(-x)) = (y+x)+(-x) = (z+x)+(-x) = z+(x+(-x)) = z+0 = z.
 \]
 </div>
 
-<a href="https://monmouth.desire2learn.com/d2l/le/content/275979/viewContent/3086277/View">Order Axioms</a>
+<div class="axiom-ast">
+There is an order \(<\) defined on the real numbers \(\mathbb{R}\) such that
+<dl class="cases">
+<dt>O1:</dt> 
+<dd> 
+  If \( a < b \) and \( b < c \), then \(a < c \). 
+</dd>
+<dt>O2:</dt> 
+<dd>
+  For every two real numbers \( a \), \( b \), exactly one of the following holds:
+\[
+a < b\qquad a = b\qquad b < a.
+\]
+If \(a < b\), then
+\[
+a+c < b+c
+\]
+for any \(c\).
+</dd>
+<dt>O3:</dt> 
+<dd> 
+  If \(a < b\) and \( c > 0\), then
+\[
+ac < bc.
+\]
+</dd>
+</dl>
+</div>
+
+<div class="definition-ast">
+A field \(\mathbb{F}\) with such an ordering is called an <strong>ordered field</strong>.
+</div>
 
 <div class="example-ast">
 Show, using the order axioms, that if \(0\leq x\leq y\), then \(\sqrt{x}\leq \sqrt{y}\).
