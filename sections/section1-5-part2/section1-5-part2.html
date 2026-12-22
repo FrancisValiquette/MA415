@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supremum and Infimum</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script src="../../latex-css-master/mathjax-config.js"></script>
+</head>
+<body>
+  <main>
+    <h2>1.5 Supremum and Infimum (Part 2)</h2>
+
+<div class="proposition-ast">
+Assume \(S\) is a nonempty set.
+<ol class="paren-list">
+<li>Let \(M_0\) be an upper bound of \(S\). Then \(M_0 = \sup S\) iff for every \(\epsilon >0\) there exists \(x\in S\) such that \(M_0-\epsilon < x \leq M_0\).</li> 
+<li>Let \(m_0\) be a lower bound of \(S\). Then \(m_0=\inf S\) iff for every \(\epsilon >0\) there exists \(x \in S\) such that \(m_0 \leq x < m_0+\epsilon\).</li>
+</ol>
+</div>
+
+<div class="proof">
+We prove (a). Let \(M_0\) be an upper bound of \(S\).
+\begin{description} 
+\item[\(\bm{M_0=\sup S\; \Rightarrow\; (\forall \epsilon >0)(\exists x\in S)(M_0-\epsilon < x \leq M_0)}\):]\( \)\\[0.25cm]
+Let \(M_0 = \sup S\) and \(\epsilon > 0\).  Since \(M_0-\epsilon < M_0\), \(M_0-\epsilon\) cannot be an upper bound of \(S\) as \(M_0\) is the least upper bound.  Thus, there exists \(x\in S\) such that \(M_0-\epsilon < x\).  Also, \(x\leq M_0\) since \(M_0\) is an upper bound.  Therefore, \(M_0-\epsilon < x \leq M_0\).
+
+\item[\(\bm{(\forall \epsilon >0)(\exists x\in S)(M_0-\epsilon < x \leq M_0)\;\Rightarrow\; M_0=\sup S}\):]\( \)\\[0.25cm]
+For every \(\epsilon >0\), assume there exists \(x\in S\) such that \(M_0-\epsilon < x \leq M_0\).  Let \(M\) be an upper bound of \(S\).  We show that \(M_0 \leq M\) using a proof by contradiction.  Thus, suppose that \(M < M_0\) and introduce \(\epsilon = M_0-M>0\).  Then, \(M = M_0 - \epsilon\) and therefore, there exists \(x\in S\) such that 
+\[
+M = M_0 - \epsilon < x \leq M_0.
+\]  
+The inequality \(M<x\) contradicts the fact that \(M\) is an upper bound.  Thus, \(M_0\leq M\), and \(M_0\) is the least upper bound of \(S\).
+\end{description}
+</div>
+
+<div class="definition-ast">
+Let \(S\) be a nonempty set.  We have
+\[
+\sup S = \infty
+\]
+iff \(S\) has no upper bound.  We have
+\[
+\inf S = -\infty
+\]
+iff \(S\) has no lower bound.
+</div>
+
+\begin{proposition*}\label{supremum of unbounded above sets}
+If \(\sup S = \infty\), then for every \(N>0\), there exists an element \(x \in S\) such that \(x>N\).
+\end{proposition*}
+
+<div class="definition-ast">
+A set \(S\) is {\bf bounded} iff it has both an upper and lower bound or, equivalently, iff there exists \(M\geq 0\) such that
+\[
+|x| \leq M\qquad \forall x \in S.
+\]
+</div>
+
+  </main>
+</body>
+</html>

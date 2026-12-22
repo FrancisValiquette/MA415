@@ -118,6 +118,8 @@ mjx-container {
   --border-width-thick: 2.27px;
   --sidenote-target-border-color: hsl(55, 55%, 70%);
   --footnotes-border-color: hsl(0, 0%, 39%);
+  --math-statement-color: hsl(210, 100%, 30%);
+  --proof-header-color: hsl(30, 100%, 45%);
   --text-indent-size: 1.463rem; /* In 12pt [Latin Modern font] LaTeX article
   \parindent =~ 17.625pt; taking also into account the ratio
   1pt[LaTeX] = (72 / 72.27) * 1pt[HTML], with default 12pt/1rem LaTeX.css font
@@ -521,7 +523,7 @@ dl dd {
   content: 'Theorem.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 .theorem-ast[title]:not([title=""])::before {
   content: "Theorem (" attr(title) ").";
@@ -537,7 +539,7 @@ dl dd {
   content: 'Corollary.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 .corollary-ast[title]:not([title=""])::before {
   content: "Corollary (" attr(title) ").";
@@ -553,7 +555,7 @@ dl dd {
   content: 'Lemma.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var();
 }
 .lemma-ast[title]:not([title=""])::before {
   content: "Lemma (" attr(title) ").";
@@ -582,7 +584,7 @@ dl dd {
   content: 'Lemma.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 .lemma-ast[title]:not([title=""])::before {
   content: "Lemma (" attr(title) ").";
@@ -611,7 +613,7 @@ dl dd {
   content: 'Definition.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 .definition-ast[title]:not([title=""])::before {
   content: "Definition (" attr(title) ").";
@@ -627,7 +629,7 @@ dl dd {
   content: 'Axiom.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 
 .axiom-ast[title]:not([title=""])::before {
@@ -644,7 +646,7 @@ dl dd {
   content: 'Proposition.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 .proposition-ast[title]:not([title=""])::before {
   content: "Proposition (" attr(title) ").";
@@ -659,7 +661,7 @@ dl dd {
 }
 .proof::before {
   content: 'Proof.';
-  color: magenta;
+  color: var(--proof-header-color);
   font-style: italic;
 }
 .proof::after {
@@ -680,7 +682,7 @@ dl dd {
   content: 'Example.';
   font-weight: bold;
   font-style: normal;
-  color: blue;
+  color: var(--math-statement-color);
 }
 .example-ast[title]:not([title=""])::before {
   content: "Example (" attr(title) ").";
@@ -940,6 +942,7 @@ h6 {
   margin-bottom: 0.8rem;
 }
 
+/* Cases environment to mimic LaTeX description*/
 .cases {
   margin-left: 1.5em;
 }
@@ -958,4 +961,17 @@ h6 {
   content: "";
   display: block;
   margin-bottom: 0.8em;
+}
+
+/* Ordered list with parentheses instead of dots (like in LaTeX) */
+ol.paren-list {
+  counter-reset: list-item;
+}
+
+ol.paren-list > li {
+  counter-increment: list-item;
+}
+
+ol.paren-list > li::marker {
+  content: "(" counter(list-item, lower-alpha) ") ";
 }
