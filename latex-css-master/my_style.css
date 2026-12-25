@@ -652,6 +652,22 @@ dl dd {
   content: "Proposition (" attr(title) ").";
 }
 
+/* Unnumbered Remark */
+.remark-ast {
+  display: block;
+  margin: 12px 0;
+  font-style: normal;
+}
+.remark-ast::before {
+  content: 'Remark.';
+  font-weight: bold;
+  font-style: normal;
+  color: var(--math-statement-color);
+}
+.remark-ast[title]:not([title=""])::before {
+  content: "Remark (" attr(title) ").";
+}
+
 /* Proof */
 .proof {
   display: block;

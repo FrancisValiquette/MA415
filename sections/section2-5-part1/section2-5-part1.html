@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Monotone Sequence Theorem (Part 1)</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>2.5 The Monotone Sequence Theorem (Part 1)</h3>
+
+    <div class="definition-ast">
+      A sequence \(\{a_n\}\) of real numbers is <strong>increasing</strong> iff
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+        <div style="flex: 0 0 45%;">
+          \[a_n \leq a_{n+1} \qquad \forall\: n.\]
+        </div>
+        <div style="flex: 0 0 50%;">
+          <img src="figures/increasing_sequence.png" alt="Increasing sequence" style="margin: 0 auto;">
+        </div>
+      </div>
+      It is <strong>decreasing</strong> iff
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+        <div style="flex: 0 0 45%;">
+          \[a_n \geq a_{n+1} \qquad \forall\: n.\]
+        </div>
+        <div style="flex: 0 0 50%;">
+          <img src="figures/decreasing_sequence.png" alt="Decreasing sequence" style="margin: 0 auto;">
+        </div>
+      </div>
+    </div>
+
+    <div class="definition-ast">
+      A sequence is <strong>monotonic</strong> if it is either increasing or decreasing.
+    </div>
+
+    <div class="definition-ast">
+      A sequence \(\{a_n\}\) is <strong>strictly increasing</strong> iff
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+        <div style="flex: 0 0 45%;">
+          \[a_n < a_{n+1} \qquad \forall\: n.\]
+        </div>
+        <div style="flex: 0 0 50%;">
+          <img src="figures/strictly_increasing_sequence.png" alt="Strictly increasing sequence" style="margin: 0 auto;">
+        </div>
+      </div>
+      and <strong>strictly decreasing</strong> iff
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+        <div style="flex: 0 0 45%;">
+          \[a_n > a_{n+1} \qquad \forall\: n.\]
+        </div>
+        <div style="flex: 0 0 50%;">
+          <img src="figures/strictly_decreasing_sequence.png" alt="Strictly decreasing sequence" style="margin: 0 auto;">
+        </div>
+      </div>
+    </div>
+
+    <p>The sequence \(\bigg\{a_n = \dfrac{n}{n^2 + 1}\bigg\}\) is an example of a strictly decreasing sequence. Indeed, since \(n \geq 1\) it follows that</p>
+    \[\begin{aligned} n^2 + n &amp;> 1 \\ n^3 + 2n^2 + 2n &amp;> n^3 + n^2 + n + 1 \qquad (\text{where we added } n^3 + n^2 + n \text{ on both sides}) \\ n[n^2 + 2n + 2] &amp;> (n^2 + 1)(n + 1) \\ n[(n + 1)^2 + 1] &amp;> (n^2 + 1)(n + 1) \\ \frac{n}{n^2 + 1} &amp;> \frac{n + 1}{(n + 1)^2 + 1} \qquad (\text{where we divided by } [(n + 1)^2 + 1](n^2 + 1) > 0). \end{aligned}\]
+    <p class="no-indent">The last inequality shows that \(a_n > a_{n+1}\).</p>
+
+    <div class="theorem-ast" title="Monotone Sequence Theorem">
+      A bounded monotone sequence is convergent.
+    </div>
+
+    <div class="proof">
+      We prove the theorem for an increasing sequence. Assume \(\{a_n\}\) is increasing and bounded above.
+      Since \(\{a_n\}\) is nonempty and bounded above, its least upper bound exists. Let \(M = \sup\{a_n\}\). 
+      We now show that \(\lim a_n = M\). Let \(\epsilon > 0\). Since \(M = \sup\{a_n\}\), 
+      there exists \(a_N \in \{a_n\}\) such that \(M - \epsilon < a_N \leq M\). 
+      Since the sequence is increasing, for all \(n \geq N\)
+      \[
+      M - \epsilon < a_N \leq a_n \leq M.
+      \]
+      Thus, for all \(n \geq N\), \(|a_n - M| < \epsilon\), which shows that \(\lim a_n = M\).
+    </div>
+
+    <div class="remark-ast">
+      The proof for a decreasing sequence is similar. The limit is the greatest lower bound of the sequence.
+    <ul>
+      <li>For an increasing sequence it is enough to know that it is bounded above to guarantee convergence.</li>
+      <li>For a decreasing sequence it is enough to know that it is bounded below to guarantee convergence.</li>
+    </ul>
+    </div>
+  </main
