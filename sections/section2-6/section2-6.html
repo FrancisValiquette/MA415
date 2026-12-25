@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bolzano–Weierstrass Theorem</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>2.6 The Bolzano–Weierstrass Theorem</h3>
+
+    Consider the sequence \(\{(-1)^n\} = \{-1, 1, -1, 1, \ldots\}\). From this sequence we can extract the subsequences
+    \[\{-1, -1, -1, \ldots\} \qquad \{1, 1, 1, \ldots\}.\]
+   <strong>Informal Definition:</strong> A <strong>subsequence</strong> of a sequence \(\{a_n\}\) is a sequence obtained from \(\{a_n\}\) by selecting an infinite subset of its terms.
+
+    <div class="definition-ast">
+      Let \(\{n_k\}_{k=1}^\infty \subset \mathbb{N}\) be strictly increasing, then the sequence \(\{a_{n_k}\}_{k=1}^\infty = \{a_{n_k}\}\), is called a <strong>subsequence</strong> of \(\{a_n\}\).
+    </div>
+
+    <div class="theorem-ast">
+      If \(\{a_n\}\) converges to \(L\), then every subsequence of \(\{a_n\}\) converges to \(L\).
+    </div>
+
+    <div class="proof">
+      Let \(\{a_{n_k}\}\) be a subsequence of \(\{a_n\}\). Since \(\lim a_n = L\) for all \(\epsilon &gt; 0\), there exists \(N \in \mathbb{N}\) such that \(\vert{}a_n - L\vert{} &lt; \epsilon\) whenever \(n \geq N\). Choose \(K \in \mathbb{N}\) such that \(n_K \geq N\) (This can be done since \(\{n_k\}\) is strictly increasing.). Then for \(k \geq K\), we have \(n_k \geq n_K \geq N\) since \(\{n_k\}\) is increasing. This implies that
+      \[\vert{}a_{n_k} - L\vert{} &lt; \epsilon \qquad \forall\, k \geq K,\]
+      showing that \(\displaystyle \lim_{k\to\infty} a_{n_k} = L\).
+    </div>
+
+    <div class="theorem-ast" title="Bolzano-Weierstrass">
+      Every bounded sequence has a convergent subsequence.
+    </div>
+
+    <div class="proof">
+      The proof is based on the <strong>Method of Bisection</strong>.
+
+      <p>Let \(\{x_n\}\) be a bounded sequence. Then there exists \(M \geq 0\) such that \(|x_n| \leq M\) for all \(n\). Define \(I_1 = [a_1, b_1] = [-M, M]\), and consider the midpoint</p>
+      \[
+      c_1 = \frac{a_1 + b_1}{2}
+      \]
+      of \(I_1\). One of the two sub-intervals \([a_1, c_1]\), \([c_1, b_1]\) must contain infinitely many terms of \(\{x_n\}\). Whichever it is, call it \(I_2 = [a_2, b_2]\). Now repeat the previous construction. Let \(c_2 = (a_2 + b_2)/2\) be the midpoint of \(I_2\). Then one of the sub-intervals \([a_2, c_2]\), \([c_2, b_2]\) will contain infinitely many terms of \(\{x_n\}\), call it \(I_3\). Continuing in this manner, we construct a nested sequence of closed intervals \(I_k = [a_k, b_k]\), (i.e., \(I_1 \supset I_2 \supset I_3 \supset \cdots\)) each containing infinitely many terms of \(\{x_n\}\). Since the length of \(I_k\) is half that of \(I_{k-1}\),
+      \[
+      b_k - a_k = \frac{b_{k-1} - a_{k-1}}{2} = \frac{b_1 - a_1}{2^{k-1}} = \frac{2M}{2^{k-1}} = \frac{M}{2^{k-2}},
+      \]
+      and \(\lim(b_k - a_k) = 0\). By Cantor's Principle,
+      \[
+      \lim a_k = \lim b_k = c \in \bigcap_{n=1}^\infty I_n.
+      \]
+      We now form a subsequence \(\{x_{n_k}\}\) of \(\{x_n\}\) such that \(x_{n_k} \in I_k\) for all \(k\). Let \(x_{n_1}\) be any term in the sequence \(\{x_n\}\). Since \(\{x_n\} \subset I_1\), \(x_{n_1} \in I_1\). Because \(I_2\) contains infinitely many terms of \(\{x_n\}\), we can choose \(n_2 &gt; n_1\) such that \(x_{n_2} \in I_2\). Continuing in this fashion, given \(x_{n_k} \in I_k\), since \(I_{k+1}\) contains infinitely many terms of \(\{x_n\}\), there is \(n_{k+1} &gt; n_k\) such that \(x_{n_{k+1}} \in I_{k+1}\). Since \(x_{n_k}, c \in I_k = [a_k, b_k]\) for all \(k \in \mathbb{N}\), we have
+      \[
+      |x_{n_k} - c| \leq b_k - a_k \to 0 \quad \text{as} \quad k \to \infty.
+      \]
+      This implies that \(\lim x_{n_k} = c\).
+    </div>
+  </main>
+</body>
+</html>
