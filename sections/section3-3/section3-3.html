@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuity</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>3.3 Continuity</h3>
+
+    <div class="definition-ast">
+      Let \(f(x)\) be a function defined on an interval \(I\), and \(a \in I\). We say that \(f(x)\) is <strong>continuous at</strong> \(a\) iff
+      \[
+      \lim_{x\to a} f(x) = f(a).
+      \]
+      Rigorously, for all \(\epsilon > 0\), there exists \(\delta > 0\) such that
+      \[
+      |f(x) - f(a)| < \epsilon \qquad \text{whenever} \qquad |x - a| < \delta.
+      \]
+    </div>
+
+    Notice that the continuity definition is very similar to that of \(\displaystyle \lim_{x\to a} f(x) = L\). First, instead of
+    \[
+    |f(x) - L| < \epsilon \qquad \text{we now replace \(L\) by \(f(a)\) to} \qquad |f(x) - f(a)| < \epsilon.
+    \]
+    The second difference is instead of \(0 < |x - a| < \delta\) we now allow \(x = a\) and thus remove the inequality \(0 <\) to have \(|x - a| < \delta\).
+
+    <div class="example-ast">
+      Show that the function \(f(x) = x^2 + x - 2\) is continuous at \(x = 2\).
+    </div>
+
+    <div class="solution">
+      We have to show that \(\displaystyle \lim_{x\to 2} f(x) = f(2) = 4\). Thus, let \(\epsilon > 0\). We are searching for \(\delta > 0\) such that
+      \[
+      |(x^2 + x - 2) - 4| < \epsilon \qquad \text{whenever} \qquad |x - 2| < \delta.
+      \]
+      Consider
+      \[
+      |(x^2 + x - 2) - 4| = |x^2 + x - 6| = |(x + 3)(x - 2)| < |x + 3|\delta.
+      \]
+      We now need to find an upper bound for \(|x + 3|\). Let \(\delta \leq 1\), then
+      \[
+      \begin{gathered}
+      |x - 2| < \delta \leq 1 \\
+      -1 < x - 2 < 1 \\
+      1 < x < 3 \\
+      4 < x + 3 < 6
+      \end{gathered}
+      \]
+      which implies that \(|x + 3| < 6\). Therefore,
+      \[
+      |(x^2 + x - 2) - 4| < |x + 3|\delta < 6\delta = \epsilon.
+      \]
+      Then
+      \[
+      |(x^2 + x - 2) - 4| < \epsilon \qquad \text{whenever} \qquad |x - 2| < \min\big\{1, \tfrac{\epsilon}{6}\big\},
+      \]
+      which shows that \(f(x) = x^2 + x - 2\) is continuous at \(x = 2\).
+    </div>
+
+    We now introduce certain results about continuous functions.
+
+    <div class="theorem-ast">
+      If \(f(x)\) and \(g(x)\) are continuous at \(a\), then
+      <ol>
+        <li>\(f(x) + g(x)\) and \(f(x)g(x)\) are continuous at \(a\).</li>
+        <li>If \(g(a) \neq 0\), then \(\frac{f(x)}{g(x)}\) is continuous at \(a\).</li>
+      </ol>
+    </div>
+
+    <div class="theorem-ast">
+      Let \(g(x)\) be continuous at \(a\), and \(f(x)\) continuous at \(g(a)\). Then
+      \[
+      (f \circ g)(x) = f(g(x))
+      \]
+      is continuous at \(a\).
+    </div>
+
+    <div class="proof">
+      We have to show that \(\displaystyle \lim_{x\to a} f(g(x)) = f(g(a))\). That is, for any \(\epsilon > 0\) there exists \(\delta > 0\) such that
+      \[
+      |f(g(x)) - f(g(a))| < \epsilon \qquad \text{whenever} \qquad |x - a| < \delta.
+      \]
+      Let \(\epsilon > 0\). Because \(\displaystyle \lim_{y\to g(a)} f(y) = f(g(a))\), there exists \(\delta' > 0\) such that
+      \begin{equation}\label{f continuity}
+      |f(y) - f(g(a))| < \epsilon \qquad \text{whenever} \qquad |y - g(a)| < \delta'.
+      \end{equation}
+      Because \(\displaystyle \lim_{x\to a} g(x) = g(a)\) there exists \(\delta > 0\) such that
+      \[
+      |g(x) - g(a)| < \delta' \qquad \text{whenever} \qquad |x - a| < \delta.
+      \]
+      Letting \(y = g(x)\) in \eqref{f continuity}, we have
+      \[
+      |x - a| < \delta \quad \Rightarrow \quad |g(x) - g(a)| < \delta' \quad \Rightarrow \quad |f(g(x)) - f(g(a))| < \epsilon.
+      \]
+    </div>
+
+    <div class="definition-ast">
+      We say that \(f(x)\) is continuous on an interval \(I\) iff \(f(x)\) is continuous at \(a\) for every \(a\) in \(I\).
+    </div>
+
+    <div class="corollary-ast">
+      The sum, product, and composition of continuous functions are continuous where they are defined. The quotient of continuous functions is continuous at all points where the denominator does not vanish.
+    </div>
+
+    <div class="theorem-ast" id="sequence-continuous-function-theorem">
+      Suppose \(f\) is continuous at \(a\) and \(\lim x_n = a\). Then \(\lim f(x_n) = f(a)\).
+    </div>
+
+    <div class="proof">
+      Let \(\epsilon > 0\). Because \(f\) is continuous at \(a\), there exists \(\delta > 0\) such that
+      \[
+      |f(x) - f(a)| < \epsilon \qquad \text{whenever} \qquad |x - a| < \delta.
+      \]
+      Because \(\lim x_n = a\), there exists \(N \in \mathbb{N}\) such that
+      \[
+      |x_n - a| < \delta \qquad \text{whenever} \qquad n \geq N.
+      \]
+      Thus for \(n \geq N\),
+      \[
+      |x_n - a| < \delta \quad \Rightarrow \quad |f(x_n) - f(a)| < \epsilon,
+      \]
+      which implies that \(\lim f(x_n) = f(a)\).
+    </div>
+  </main>
+</body>
+</html>

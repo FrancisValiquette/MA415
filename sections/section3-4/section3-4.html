@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite Limits</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>3.4 Infinite Limits</h3>
+
+    <div class="definition-ast">
+      Let \(a\) be a point of an interval \(I\), and \(f(x)\) a function defined on \(I\), except possibly at the point \(a\) itself. We say that
+      \[
+      \lim_{x\to a} f(x) = \infty
+      \]
+      iff for every \(M > 0\) there exists \(\delta > 0\) such that
+      \[
+      f(x) > M \qquad \text{whenever} \qquad 0 < |x - a| < \delta
+      \]
+      (and \(x \in I\)).
+    </div>
+
+    <p>In the above definition, we note that as \(M \to \infty\), since \(f(x) > M\), this forces \(f(x)\) to go to \(\infty\). On the other hand, the constraint \(0 < |x - a| < \delta\) makes \(x\) go to \(a\) as \(\delta\) gets smaller and smaller.</p>
+
+    <div class="example-ast">
+      Show that \(\displaystyle \lim_{x\to 0} \frac{1}{x^2} = \infty\).
+    </div>
+
+    <div class="proof">
+      Let \(M > 0\). We are searching for \(\delta > 0\) such that
+      \[
+      \frac{1}{x^2} > M \qquad \text{whenever} \qquad 0 < |x| < \delta.
+      \]
+      We have
+      \[
+      \frac{1}{x^2} = \frac{1}{|x|^2} > \frac{1}{\delta^2} = M.
+      \]
+      Hence, for \(0 < |x| < \delta = 1/\sqrt{M}\) we have \(\dfrac{1}{x^2} > M\), which shows that \(\displaystyle \lim_{x\to 0} \frac{1}{x^2} = \infty\).
+    </div>
+  </main>
+</body>
+</html>

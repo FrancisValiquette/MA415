@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Intermediate Value Theorem</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>3.6 The Intermediate Value Theorem</h3>
+
+    <div class="theorem-ast" title="Intermediate Value Theorem">
+      Let \(f(x)\) be continuous on the closed interval \([a, b]\), and suppose that
+      \[
+      f(a) < 0 < f(b) \qquad \text{or} \qquad f(a) > 0 > f(b).
+      \]
+      Then there exists a point \(c \in (a, b)\), such that \(f(c) = 0\).
+      <figure>
+        <img src="figures/intermediate_value_theorem.jpg" alt="Intermediate Value Theorem" style="width: 50%; margin: 0.75rem auto;">
+      </figure>
+    </div>
+
+    <div class="proof">
+      We use the method of bisection. Let \(m\) be the midpoint of \([a, b]\). If \(f(m) = 0\), then \(m\) is the desired point. If not, then \(f(x)\) has opposite signs at the endpoints of one of the intervals \([a, m]\) and \([m, b]\). Denote this interval \(I_1 = [a_1, b_1]\) (Thus, \(I_1 = [a, m]\) if \(f(m) > 0\), or \(I_1 = [m, b]\) if \(f(m) < 0\).)
+
+      Next, bisect \(I_1\), and let \(I_2 = [a_2, b_2]\) be whichever half of \(I_1\) that satisfies
+      \[
+      f(a_2) < 0 < f(b_2).
+      \]
+      Continuing this process gives a nested sequence of intervals \(I_n = [a_n, b_n]\) satisfying
+      \[
+      f(a_n) < 0 < f(b_n).
+      \]
+      The only thing that could prevent this would be if \(f(m_n) = 0\) at the midpoint \(m_n\) of some \(I_n\). If so, then \(m_n\) would be the desired point. Otherwise, since \(\lim |I_n| = 0\), by Cantor's Principle there is a unique \(c \in \bigcap_{n=1}^\infty I_n\).
+
+      Now \(\lim b_n = c\) and \(0 < f(b_n)\), by continuity
+      \[
+      f(c) = \lim f(b_n) \geq 0.
+      \]
+      Similarly, \(f(a_n) < 0\) and
+      \[
+      f(c) = \lim f(a_n) \leq 0.
+      \]
+      Thus, \(0 \leq f(c) \leq 0\), which implies that \(f(c) = 0\).
+    </div>
+
+    <div class="example-ast">
+      Show that
+      \[
+      x^2 = e^x
+      \]
+      has a solution in the interval \([-2, 0]\).
+    </div>
+
+    <div class="solution">
+      Indeed, let \(f(x) = x^2 - e^x\), then we want to argue that there exists \(c \in [-2, 0]\) such that \(f(c) = 0\). First, \(f(x)\) is continuous. Next,
+      \[
+      f(-2) = 4 - e^{-2} > 0 \qquad \text{and} \qquad f(0) = -1 < 0.
+      \]
+      Thus, by the Intermediate Value Theorem there exists \(c \in (-2, 0)\) such that \(f(c) = 0\). In other words, \(c^2 = e^c\).
+    </div>
+
+    <div class="corollary-ast">
+      If \(f(x)\) is continuous on an interval \([a, b]\), then \(f(x)\) takes on every value between \(f(a)\) and \(f(b)\) at some point in \([a, b]\).
+    </div>
+
+    If \(f(a) < f(b)\), then the corollary states that for all \(k\) such that \(f(a) \leq k \leq f(b)\), then there exists \(c \in [a, b]\) such that \(f(c) = k\).
+
+    <div class="proof">
+      If \(k = f(a)\) or \(k = f(b)\), then the statement is true. Assuming \(f(a) < f(b)\), let \(k\) be a real number such that \(f(a) < k < f(b)\). Then consider the function \(F(x) = f(x) - k\). Since \(f(x)\) and \(g(x) = k\) are continuous functions, \(F(x)\) is also continuous. Next,
+      \[
+      F(a) = f(a) - k < 0 \qquad \text{and} \qquad F(b) = f(b) - k > 0.
+      \]
+      Thus, by the Intermediate Value Theorem, there is a point \(c \in (a, b)\) where \(F(c) = 0\), i.e., \(f(c) = k\).
+    </div>
+  </main>
+</body>
+</html>

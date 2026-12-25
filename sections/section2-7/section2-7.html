@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cauchy Sequences</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>2.7 Cauchy Sequences</h3>
+
+    <p>To show that \(\{a_n\}\) converges, one has to prove that \(\lim a_n = L\), i.e., for all \(\epsilon > 0\) there exists \(N \in \mathbb{N}\) such that</p>
+    \[
+    |a_n - L| < \epsilon \qquad \text{whenever} \qquad n \geq N.
+    \]
+    <p class="no-indent">This requires knowing \(L\)!</p>
+
+    <div class="definition-ast">
+      A sequence \(\{a_n\}\) is a <strong>Cauchy sequence</strong> iff for every \(\epsilon > 0\), there exists \(N \in \mathbb{N}\) such that
+      \[
+      |a_n - a_m| < \epsilon \qquad \text{whenever} \qquad n, m \geq N.
+      \]
+    </div>
+
+    <div class="example-ast">
+      Show that \(\{a_n\} = \bigg\{\dfrac{n+1}{n}\bigg\}\) is Cauchy.
+    </div>
+
+    <div class="solution">
+      Let \(\epsilon > 0\). We are searching for \(N \in \mathbb{N}\) such that
+      \[
+      |a_n - a_m| < \epsilon \qquad \text{whenever} \qquad n, m \geq N.
+      \]
+      Starting with the left-hand side,
+      \[
+      \begin{aligned}
+      |a_n - a_m| &= \bigg|\frac{n+1}{n} - \frac{m+1}{m}\bigg| = \frac{|m - n|}{nm} \\
+      &\leq \frac{n + m}{nm} = \frac{1}{m} + \frac{1}{n} \leq \frac{1}{N} + \frac{1}{N} = \frac{2}{N} < \epsilon.
+      \end{aligned}
+      \]
+      Thus, for \(n, m \geq N > \dfrac{2}{\epsilon}\) we have that
+      \[
+      |a_n - a_m| < \epsilon,
+      \]
+      which shows that \(\{a_n\}\) is Cauchy.
+    </div>
+
+    <div class="lemma-ast">
+      Every Cauchy sequence is bounded.
+    </div>
+
+    <div class="proof">
+      Let \(\{a_n\}\) be a Cauchy sequence. Set \(\epsilon = 1\), then there exists \(N \in \mathbb{N}\) such that \(|a_n - a_m| < 1\) for all \(m, n \geq N\). In particular, for \(n \geq N\),
+      \[
+      |a_n| = |a_n - a_N + a_N| \leq |a_n - a_N| + |a_N| < 1 + |a_N|.
+      \]
+      Therefore,
+      \[
+      |a_n| \leq \max\{|a_1|, |a_2|, \ldots, |a_{N-1}|, |a_N| + 1\}
+      \]
+      for all \(n\).
+    </div>
+
+    <div class="theorem-ast" title="Cauchy's Convergence Criterion">
+      A sequence converges iff it is a Cauchy sequence.
+    </div>
+
+    <div class="proof">
+      We prove the biconditional statement by showing the following two conditional statements
+      <dl class="cases">
+        <dt>If \(\{a_n\}\) converges, then it is a Cauchy sequence:</dt>
+        <dd>
+          Let \(\{a_n\}\) be a convergent sequence with \(\lim a_n = L\). By the limit definition, for all \(\epsilon > 0\) there exists \(N \in \mathbb{N}\) such that
+          \[
+          |a_n - L| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad n \geq N.
+          \]
+          Then, for \(n, m \geq N\), we have
+          \[
+          |a_n - a_m| = |a_n - L + L - a_m| \leq |a_n - L| + |a_m - L| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon,
+          \]
+          which shows that \(\{a_n\}\) is a Cauchy sequence.
+        </dd>
+
+        <dt>If \(\{a_n\}\) is a Cauchy sequence, then \(\{a_n\}\) converges:</dt>
+        <dd>
+          Let \(\{a_n\}\) be a Cauchy sequence. By the previous lemma, \(\{a_n\}\) is bounded. By the Bolzano–Weierstrass Theorem, \(\{a_n\}\) has a convergent subsequence \(\{a_{n_k}\}\). Let \(\lim a_{n_k} = L\).
+          <p>We now show that \(\lim a_n = L\). Let \(\epsilon > 0\). Since \(\{a_n\}\) is Cauchy, there exists \(N_c \in \mathbb{N}\) such that</p>
+          \[
+          |a_n - a_m| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad m, n \geq N_c.
+          \]
+          Since \(\lim a_{n_k} = L\), there exists \(K \in \mathbb{N}\) such that
+          \[
+          |a_{n_k} - L| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad k \geq K.
+          \]
+          Let \(N = \max\{N_c, n_K\}\) and choose \(n_k \geq N\). Then, for all \(n \geq N\),
+          \[
+          |a_n - L| = |a_n - a_{n_k} + a_{n_k} - L| \leq |a_n - a_{n_k}| + |a_{n_k} - L| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+          \]
+          Hence \(\lim a_n = L\).
+        </dd>
+      </dl>
+    </div>
+  </main>
+</body>
+</html>
