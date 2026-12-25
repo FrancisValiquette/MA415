@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinite Limits</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+  <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+</head>
+<body>
+  <main>
+    <h3>2.4 Infinite Limits</h3>
+
+    <p>We now look at sequences that diverge to infinity.</p>
+
+    <div class="definition-ast">
+      We say that
+      \[\lim a_n = \infty\]
+      iff for every \(M > 0\) there exists \(N \in \mathbb{N}\) such that
+      \[a_n > M \qquad \text{whenever} \qquad n \geq N.\]
+    </div>
+
+<center>
+<script type="text/tikz">   
+\begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm,scale=0.75]
+\draw [line width=2pt] (-7.2948,-4.0468)-- (4.9746,-4.0468);
+\draw [line width=2pt] (-7.2948,-4.0468)-- (-7.29,3.24);
+\draw [line width=2pt,dash pattern=on 0.5cm off 0.5cm] (-7.292105956666271,0.042982284211450575)-- (5.12,0.04);
+\draw [line width=2pt] (0.55,-3.7564)-- (0.55,-4.313);
+\draw (0,-4.2550325581395425) node[anchor=north west] {$N$};
+\draw (-8.26405957918051,0.5) node[anchor=north west] {$M$};
+\draw (0.55,0.75) node[anchor=north west] {$a_N$};
+\draw (1.4,1.7) node[anchor=north west] {$a_{N+1}$};
+\draw (2,2.6) node[anchor=north west] {$a_{N+2}$};
+\draw [fill=black] (-6.45,-3.37) circle (2.5pt);
+\draw [fill=black] (-5.67,-2.76) circle (2.5pt);
+\draw [fill=black] (-5.1168,-1.9172) circle (2.5pt);
+\draw [fill=black] (-4.58,-0.93) circle (2.5pt);
+\draw [fill=black] (-4.0036,-0.2232) circle (2.5pt);
+\draw [fill=black] (-3.37,0.84) circle (2.5pt);
+\draw [fill=black] (-2.79,-0.2) circle (2.5pt);
+\draw [fill=black] (-2,-0.68) circle (2.5pt);
+\draw [fill=black] (-1.08,-0.9) circle (2.5pt);
+\draw [fill=black] (-0.23,-0.66) circle (2.5pt);
+\draw [fill=black] (0.4976,0.3092) circle (2.5pt);
+\draw [fill=black] (1.3,1.3) circle (2.5pt);
+\draw [fill=black] (1.88,2.22) circle (2.5pt);
+\end{tikzpicture} 
+</script> 
+</center>
+
+    <div class="definition-ast">
+      We say that
+      \[\lim a_n = -\infty\]
+      iff for every \(M > 0\) there exists \(N \in \mathbb{N}\) such that
+      \[
+      a_n &lt; -M \qquad \text{whenever} \qquad n \geq N.
+      \]
+    </div>
+
+    <center>
+    <script type="text/tikz"> 
+    \begin{tikzpicture}[line cap=round,line join=round,>=triangle 45,x=1cm,y=1cm,scale=0.9]
+    \draw [line width=2pt] (-3.04,5.38)-- (-3.04,-0.26);
+    \draw [line width=2pt] (-3.04,5.38)-- (6.58,5.38);
+    \draw [line width=2pt,dash pattern=on 0.5cm off 0.5cm] (-3.04,2.94)-- (6.72,2.94);
+    \draw [line width=2pt] (1.24,5.65)-- (1.24,5.05);
+    \draw (0.85,6.5) node[anchor=north west] {$N$};
+    \draw (-4.4,3.35) node[anchor=north west] {$-M$};
+    \draw (1.2,3) node[anchor=north west] {$a_N$};
+    \draw (1.7,2.6) node[anchor=north west] {$a_{N+1}$};
+    \draw [fill=black] (-2.42,4.78) circle (2.5pt);
+    \draw [fill=black] (-1.78,4.32) circle (2.5pt);
+    \draw [fill=black] (-1.08,4.12) circle (2.5pt);
+    \draw [fill=black] (-0.38,4.04) circle (2.5pt);
+    \draw [fill=black] (0.16,3.66) circle (2.5pt);
+    \draw [fill=black] (0.62,3.22) circle (2.5pt);
+    \draw [fill=black] (1.14,2.76) circle (2.5pt);
+    \draw [fill=black] (1.68,2.26) circle (2.5pt);
+    \draw [fill=black] (2.18,1.84) circle (2.5pt);
+    \draw [fill=black] (2.68,1.48) circle (2.5pt);
+    \draw [fill=black] (3.28,1.12) circle (2.5pt);
+    \draw [fill=black] (4.06,0.76) circle (2.5pt);
+    \draw [fill=black] (4.78,0.38) circle (2.5pt);
+    \end{tikzpicture}  
+    </script>
+
+    <div class="example-ast">
+      Show that \(\lim \dfrac{n!}{3^n} = \infty\).
+    </div>
+
+    <div class="proof">
+      Let \(M > 0\). We are searching for \(N \in \mathbb{N}\) such that
+      \[
+      \frac{n!}{3^n} > M \qquad \text{whenever} \qquad n \geq N.
+      \]
+      For \(n \geq 5\) we have
+      \[
+      \frac{n!}{3^n} = \frac{1 \cdot 2 \cdot 3 \cdot 4 \cdot 5}{3 \cdot 3 \cdot 3 \cdot 3 \cdot 3} \cdot \frac{6 \cdots n}{3 \cdots 3} \geq \frac{5!}{3^5}(2)^{n-5} = \frac{5!\, 2^n}{3^5 \cdot 2^5} = \frac{5!}{6^5} \cdot 2^n = \frac{5}{324} \cdot 2^n \geq \frac{5}{324} \cdot 2^N.
+      \]
+      We want
+      \[
+      \frac{5}{324} \cdot 2^N > M,
+      \]
+      which occurs if \(2^N > \dfrac{324}{5} M\). Thus, when \(n \geq N > \max\bigg\{5, \log_2\bigg(\dfrac{324 \cdot M}{5}\bigg)\bigg\}\) we have that
+      \[
+      \frac{n!}{3^n} \geq \frac{5}{324} \cdot 2^n \geq \frac{5}{324} \cdot 2^N > M,
+      \]
+      which shows that \(\lim \dfrac{n!}{3^n} = \infty\).
+    </div>
+  </main>
+</body>
+</html>
