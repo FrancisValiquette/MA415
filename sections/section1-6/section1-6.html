@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Archimedean Property</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h2>1.6 The Archimedean Property</h2>
+
+    <div class="theorem-ast" title="Archimedean Property">
+      For every real number \(a\) there exists a natural number \(n\) such that \(a &lt; n\).
+    </div>
+
+    <div class="proof">
+      We do a proof by contradiction. The negation of the theorem is
+      <blockquote>
+        There exists a real number \(a\) such that for all natural number \(n\), \(n \leq a\).
+      </blockquote>
+      This implies that \(\mathbb{N}\) is bounded above by \(a\). By the Least Upper Bound Axiom, \(\mathbb{N}\) has a least upper bound \(M\). By Proposition 1.5.11, there exists \(n \in \mathbb{N}\) such that \(M - 1 &lt; n \leq M\), which implies that \(M &lt; n + 1 \in \mathbb{N}\). This contradicts the fact that \(M\) is an upper bound of \(\mathbb{N}\).
+    </div>
+
+    <div class="corollary-ast" id="cor-archimedean-property">
+      For every positive real number \(a\) there exists a natural number \(n\) such that \(0 &lt; \frac{1}{n} &lt; a\).
+    </div>
+
+    <div class="theorem-ast">
+      Given \(a &lt; b\), there is a rational number \(r\) such that \(a &lt; r &lt; b\).
+    </div>
+
+    <div class="proof">
+      Let \(a &lt; b\). Then \(b - a &gt; 0\) and by the corollary to the Archimedean Property, there exists a natural number \(n\) such that
+      \[
+      0 &lt; \frac{1}{n} &lt; b - a.
+      \]
+      Introduce the set of integers
+      \[
+      S = \bigg\{k : \frac{k}{n} &lt; b\bigg\} \subset \mathbb{Z}.
+      \]
+      Note, \(S \neq \emptyset\) since there are infinitely many integers \(k\) such that \(k &lt; bn\). Next, \(S\) is bounded above since
+      \[
+      k &lt; nb \qquad \text{for all} \qquad k \in S.
+      \]
+      Thus \(S\) has a least upper bound \(m\). Since \(S \subset \mathbb{Z}\), \(m \in S\). The number \(m\) satisfies the inequalities
+      \[
+      \frac{m}{n} &lt; b \leq \frac{m + 1}{n}.
+      \]
+      Also
+      \[
+      a = b - (b - a) &lt; b - \frac{1}{n} \leq \frac{m + 1}{n} - \frac{1}{n} = \frac{m}{n}.
+      \]
+      Therefore \(r = \frac{m}{n}\) lies between \(a\) and \(b\).
+    </div>
+  </main>
+</body>
+</html>

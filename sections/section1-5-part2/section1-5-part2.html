@@ -22,17 +22,27 @@ Assume \(S\) is a nonempty set.
 
 <div class="proof">
 We prove (a). Let \(M_0\) be an upper bound of \(S\).
-\begin{description} 
-\item[\(\bm{M_0=\sup S\; \Rightarrow\; (\forall \epsilon >0)(\exists x\in S)(M_0-\epsilon < x \leq M_0)}\):]\( \)\\[0.25cm]
-Let \(M_0 = \sup S\) and \(\epsilon > 0\).  Since \(M_0-\epsilon < M_0\), \(M_0-\epsilon\) cannot be an upper bound of \(S\) as \(M_0\) is the least upper bound.  Thus, there exists \(x\in S\) such that \(M_0-\epsilon < x\).  Also, \(x\leq M_0\) since \(M_0\) is an upper bound.  Therefore, \(M_0-\epsilon < x \leq M_0\).
+<dl class="cases">
+<dt> \( \underline{M_0=\sup S\; \Rightarrow\; (\forall\: \epsilon >0)(\exists\: x\in S)(M_0-\epsilon < x \leq M_0)}\):</dt>
+<br>
+<dd>
+Let \(M_0 = \sup S\) and \(\epsilon > 0\).  Since \(M_0-\epsilon < M_0\), 
+\(M_0-\epsilon\) cannot be an upper bound of \(S\) as \(M_0\) is the 
+least upper bound.  Thus, there exists \(x\in S\) such that \(M_0-\epsilon < x\).  
+Also, \(x\leq M_0\) since \(M_0\) is an upper bound.  
+Therefore, \(M_0-\epsilon < x \leq M_0\).
+</dd>
 
-\item[\(\bm{(\forall \epsilon >0)(\exists x\in S)(M_0-\epsilon < x \leq M_0)\;\Rightarrow\; M_0=\sup S}\):]\( \)\\[0.25cm]
+<dt>\((\underline{\forall\: \epsilon >0)(\exists\: x\in S)(M_0-\epsilon < x \leq M_0)\;\Rightarrow\; M_0=\sup S}\):</dt>
+<br>
+<dd>
 For every \(\epsilon >0\), assume there exists \(x\in S\) such that \(M_0-\epsilon < x \leq M_0\).  Let \(M\) be an upper bound of \(S\).  We show that \(M_0 \leq M\) using a proof by contradiction.  Thus, suppose that \(M < M_0\) and introduce \(\epsilon = M_0-M>0\).  Then, \(M = M_0 - \epsilon\) and therefore, there exists \(x\in S\) such that 
 \[
 M = M_0 - \epsilon < x \leq M_0.
 \]  
-The inequality \(M<x\) contradicts the fact that \(M\) is an upper bound.  Thus, \(M_0\leq M\), and \(M_0\) is the least upper bound of \(S\).
-\end{description}
+The inequality \(M < x\) contradicts the fact that \(M\) is an upper bound.  Thus, \(M_0 \leq M\), and \(M_0\) is the least upper bound of \(S\).
+</dd>
+</dl>
 </div>
 
 <div class="definition-ast">
@@ -47,12 +57,12 @@ iff \(S\) has no upper bound.  We have
 iff \(S\) has no lower bound.
 </div>
 
-\begin{proposition*}\label{supremum of unbounded above sets}
+<div class="proposition-ast">
 If \(\sup S = \infty\), then for every \(N>0\), there exists an element \(x \in S\) such that \(x>N\).
-\end{proposition*}
+</div>
 
 <div class="definition-ast">
-A set \(S\) is {\bf bounded} iff it has both an upper and lower bound or, equivalently, iff there exists \(M\geq 0\) such that
+A set \(S\) is <strong>bounded</strong> iff it has both an upper and lower bound or, equivalently, iff there exists \(M\geq 0\) such that
 \[
 |x| \leq M\qquad \forall x \in S.
 \]
