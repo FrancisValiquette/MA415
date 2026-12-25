@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riemann's Integrability Condition</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>5.3 Riemann's Integrability Condition</h3>
+
+    <div class="theorem-ast" title="Riemann's Integrability Condition">
+      A bounded function \(f(x)\) is integrable on \([a, b]\) iff for every \(\epsilon > 0\), there is a partition \(\pi\) such that
+      <span id="riemann-integrability-condition">\[ U(f, \pi) - L(f, \pi) < \epsilon. \]</span>
+    </div>
+
+    <div class="proof">
+      To prove this biconditional statement, we show the following two conditional statements
+
+      <p><strong>If for every \(\epsilon > 0\) there is a partition \(\pi\) such that \(U(f, \pi) - L(f, \pi) < \epsilon\), then \(f(x)\) is integrable:</strong> Let \(\epsilon > 0\). For any \(\pi\), we have
+      \[
+      L(f, \pi) \leq \underline{I} \leq \overline{I} \leq U(f, \pi).
+      \]
+      If \(U(f, \pi) - L(f, \pi) < \epsilon\) holds, then
+      \[
+      0 \leq \overline{I} - \underline{I} \leq U(f, \pi) - L(f, \pi) < \epsilon
+      \]
+      for every \(\epsilon > 0\). Hence \(\overline{I} = \underline{I}\).
+      </p>
+
+      <p><strong>If \(f(x)\) is integrable, then for every \(\epsilon > 0\) there is a partition \(\pi\) such that \(U(f, \pi) - L(f, \pi) < \epsilon\):</strong> Since \(\overline{I} = \inf_{\pi}\, U(f, \pi)\), there exists \(\pi_1\) such that
+      \[
+      \overline{I} \leq U(f, \pi_1) < \overline{I} + \frac{\epsilon}{2} \qquad \Rightarrow \qquad U(f, \pi_1) - \overline{I} < \frac{\epsilon}{2}.
+      \]
+      Similarly, since \(\underline{I} = \sup_{\pi}\, L(f, \pi)\) there exists \(\pi_2\) such that
+      \[
+      \underline{I} - \frac{\epsilon}{2} < L(f, \pi_2) \leq \underline{I} \qquad \Rightarrow \qquad \underline{I} - L(f, \pi_2) < \frac{\epsilon}{2}.
+      \]
+      Since \(f(x)\) is integrable, \(\overline{I} = \underline{I} = I\). Now consider the refinement \(\pi = \pi_1 \cup \pi_2\), then
+      \[
+      \begin{aligned}
+      U(f, \pi) - L(f, \pi) &amp;= (U(f, \pi) - I) + (I - L(f, \pi)) \\
+      &amp;\leq (U(f, \pi_1) - I) + (I - L(f, \pi_2)) \\
+      &amp;< \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+      \end{aligned}
+      \]</p>
+    </div>
+
+    <div class="example-ast">
+      Show that \(f \colon [0, 1] \to \mathbb{R}\) defined by \(f(x) = x\) is integrable.
+    </div>
+
+    <div class="solution">
+      Let \(\epsilon > 0\), we are searching for a partition \(\pi\) of \([0, 1]\) such that
+      \[
+      U(f, \pi) - L(f, \pi) < \epsilon.
+      \]
+      Consider the partition
+      \[
+      \pi_n = \bigg\{0, \frac{1}{n}, \frac{2}{n}, \ldots, \frac{n-1}{n}, 1\bigg\}.
+      \]
+      Then
+      \[
+      \Delta x_i = x_i - x_{i-1} = \frac{i}{n} - \frac{i-1}{n} = \frac{1}{n}.
+      \]
+      Since \(f(x)\) is an increasing function
+      \[
+      M_i = \sup\big\{f(x) = x : x \in [\tfrac{i-1}{n}, \tfrac{i}{n}]\big\} = \frac{i}{n}
+      \]
+      and
+      \[
+      U(x, \pi_n) = \sum_{i=1}^n M_i \Delta x_i = \sum_{i=1}^n \frac{i}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \sum_{i=1}^n i = \frac{1}{n^2} \cdot \frac{n(n+1)}{2} = \frac{1}{2} + \frac{1}{2n}.
+      \]
+      Similarly,
+      \[
+      m_i = \inf\big\{f(x) = x : x \in [\tfrac{i-1}{n}, \tfrac{i}{n}]\big\} = \frac{i-1}{n}
+      \]
+      and
+      \[
+      \begin{aligned}
+      L(x, \pi_n) &amp;= \sum_{i=1}^n m_i \Delta x_i = \sum_{i=1}^n \frac{i-1}{n} \cdot \frac{1}{n} = \frac{1}{n^2}\bigg[\sum_{i=1}^n i - \sum_{i=1}^n 1\bigg] \\
+      &amp;= \frac{1}{n^2}\bigg[\frac{n(n+1)}{2} - n\bigg] = \frac{1}{2} + \frac{1}{2n} - \frac{1}{n}.
+      \end{aligned}
+      \]
+      Therefore,
+      \[
+      U(x, \pi_n) - L(x, \pi_n) = \frac{1}{n}.
+      \]
+      Let \(N \in \mathbb{N}\) such that \(N > \frac{1}{\epsilon}\). Then
+      \[
+      U(x, \pi_N) - L(x, \pi_N) = \frac{1}{N} < \epsilon,
+      \]
+      which, by Riemann's Integrability Condition, shows that \(f(x)\) is integrable.
+
+      <p>In simpler terms, since
+      \[
+      \lim U(x, \pi_n) = \lim L(x, \pi_n) = \frac{1}{2},
+      \]
+      \(f(x) = x\) is integrable on \([0, 1]\) and \(\displaystyle \int_0^1 x\, dx = \frac{1}{2}\).</p>
+    </div>
+  </main>
+</body>
+</html>

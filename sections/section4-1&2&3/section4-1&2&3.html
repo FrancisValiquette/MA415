@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Derivative</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>4.1 The Derivative</h3>
+
+    In the following \(D\) is a different notation for the derivative \(\frac{d}{dx}\).
+
+    <div class="definition-ast">
+      The <strong>derivative</strong> of \(f(x)\) at \(c\) is the number
+      \[
+      Df(c) = f'(c) = \lim_{h\to 0} \frac{f(c+h) - f(c)}{h}.
+      \]
+    </div>
+
+    The definition may also be written as
+    \[
+    f'(c) = \lim_{x\to c} \frac{f(x) - f(c)}{x - c}.
+    \]
+
+    <div class="example-ast">
+      Let \(f(x) = \dfrac{1}{x}\). Find \(f'(c)\) for \(c \neq 0\).
+    </div>
+
+    <div class="solution">
+      We have
+      \[
+      f'(c) = \lim_{x\to c} \frac{f(x) - f(c)}{x - c} = \lim_{x\to c} \frac{1/x - 1/c}{x - c} = \lim_{x\to c} \frac{1}{x - c} \cdot \frac{c - x}{xc} = \lim_{x\to c} -\frac{1}{xc} = -\frac{1}{c^2}.
+      \]
+    </div>
+
+    <div class="theorem-ast">
+      If \(f(x)\) is differentiable at \(c\), then \(f(x)\) is continuous at \(c\).
+    </div>
+
+    <div class="proof">
+      We have
+      \[
+      f(x) = f(c) + \bigg[\frac{f(x) - f(c)}{x - c}\bigg](x - c).
+      \]
+      Taking the limit as \(x \to c\), we obtain
+      \[
+      \begin{aligned}
+      \lim_{x\to c} f(x) &= \lim_{x\to c} f(c) + \lim_{x\to c}\bigg[\frac{f(x) - f(c)}{x - c}\bigg]\lim_{x\to c}(x - c) \\
+      &= f(c) + f'(c) \cdot 0 = f(c).
+      \end{aligned}
+      \]
+    </div>
+
+    <h3>4.2 Rules for Derivatives</h3>
+
+    <div class="theorem-ast">
+      <ol>
+        <li>If \(c\) is a constant, then
+          \[
+          Dc = 0.
+          \]
+        </li>
+        <li>If \(n\) is a natural number, then
+          \[
+          Dx^n = nx^{n-1}.
+          \]
+        </li>
+      </ol>
+    </div>
+
+    <div class="theorem-ast">
+      If \(f(x)\) and \(g(x)\) are differentiable functions, and \(c\) is a constant, then
+      <dl class="cases">
+        <dt>Linearity:</dt>
+        <dd>
+          \[
+          \begin{aligned}
+          &D(f(x) \pm g(x)) = f'(x) \pm g'(x) \\
+          &D(cf(x)) = c f'(x)
+          \end{aligned}
+          \]
+        </dd>
+        <dt>Product Rule:</dt>
+        <dd>\(D(f(x)g(x)) = f'(x)g(x) + f(x)g'(x)\)</dd>
+        <dt>Quotient Rule:</dt>
+        <dd>\(\displaystyle D\bigg(\frac{f(x)}{g(x)}\bigg) = \frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2}\)</dd>
+        <dt>Chain Rule:</dt>
+        <dd>\(D(f(g(x))) = f'(g(x)) \cdot g'(x)\)</dd>
+      </dl>
+    </div>
+
+    <div class="proof">
+      We prove the Product Rule. We have
+      \[
+      \begin{aligned}
+      D(f(x)g(x)) &= \lim_{h\to 0} \frac{f(x+h)g(x+h) - f(x)g(x)}{h} \\
+      &= \lim_{h\to 0}\bigg[f(x+h)\frac{g(x+h) - g(x)}{h} + \frac{f(x+h) - f(x)}{h}g(x)\bigg] \\
+      &= \lim_{h\to 0} f(x+h) \lim_{h\to 0}\bigg[\frac{g(x+h) - g(x)}{h}\bigg] + \lim_{h\to 0}\bigg[\frac{f(x+h) - f(x)}{h}\bigg]g(x) \\
+      &= f(x)g'(x) + f'(x)g(x),
+      \end{aligned}
+      \]
+      where we used continuity of \(f\) at \(x\) to conclude that \(\displaystyle \lim_{h\to 0} f(x+h) = f(x)\).
+    </div>
+
+    <h3>4.3 The Critical Point Theorem</h3>
+
+    <div class="lemma-ast" id="lemma-increasing-function">
+      If \(f'(c)\) exists and is positive, then there is a neighborhood of \(c\) on which
+      \[
+      \begin{gathered}
+      f(x) > f(c) \qquad \text{if} \qquad x > c \\
+      f(x) < f(c) \qquad \text{if} \qquad x < c.
+      \end{gathered}
+      \]
+    </div>
+
+    <div class="proof">
+      Let \(F(x) = \dfrac{f(x) - f(c)}{x - c}\). Since
+      \[
+      \lim_{x\to c} F(x) = f'(c) > 0
+      \]
+      it follows that \(F(x) > 0\) in a neighborhood of \(c\). For \(F(x) > 0\), its numerator and denominator must have the same sign:
+      \[
+      \begin{aligned}
+      &f(x) - f(c) > 0 &&\text{if}\qquad x - c > 0, \\
+      &f(x) - f(c) < 0 &&\text{if}\qquad x - c < 0.
+      \end{aligned}
+      \]
+    </div>
+
+    <div class="theorem-ast" title="Critical Point Theorem">
+      If the function \(f(x)\) has a maximum or minimum at an interior point \(c\) of \([a, b]\) and if \(f'(c)\) exists, then \(f'(c) = 0\).
+    </div>
+
+    <div class="proof">
+      We do a proof by contradiction and assume that \(f'(c) \neq 0\). By the previous lemma, if \(f'(c) > 0\), then \(f(x) > f(c)\) for \(x > c\), so \(c\) is not a maximum and \(f(x) < f(c)\) for \(x < c\), so \(c\) is not a minimum. Similarly, if \(f'(c) < 0\), then \(f(x) > f(c)\) for \(x < c\), so \(c\) is not a maximum and \(f(x) < f(c)\) for \(x > c\), so \(c\) is not a minimum. Therefore, we must have \(f'(c) = 0\).
+    </div>
+  </main>
+</body>
+</html>

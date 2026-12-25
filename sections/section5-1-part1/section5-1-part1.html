@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Riemann Integral (Part 1)</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>5.1 The Riemann Integral (Part 1)</h3>
+
+    <div class="definition-ast">
+      A <strong>partition</strong> \(\pi\) of \([a, b]\) is a finite sequence of points
+      \[
+      a = x_0 < x_1 < \cdots < x_n = b
+      \]
+      dividing \([a, b]\) into \(n\) subintervals \([x_{i-1}, x_i]\).
+    </div>
+
+    <div class="example-ast">
+      A partition of \([0, 1]\) is given by
+      \[
+      \pi = \bigg\{0, \frac{1}{4}, \frac{1}{2}, 1\bigg\}.
+      \]
+    </div>
+
+    Let \(\Delta x_i = x_i - x_{i-1}\) be the length of the \(i\)-th subinterval. The <strong>norm</strong> of \(\pi\) is
+    \[
+    |\pi| = \max\{\Delta x_1, \ldots, \Delta x_n\}.
+    \]
+
+    <div class="example-ast">
+      The length of \(\pi = \big\{0, \frac{1}{4}, \frac{1}{2}, 1\big\}\) is \(|\pi| = \frac{1}{2}\).
+    </div>
+
+    <div class="definition-ast">
+      We say that \(\pi'\) is a <strong>refinement</strong> of \(\pi\), and write
+      \[
+      \pi' \supset \pi
+      \]
+      if \(\pi'\) is obtained by adding points to \(\pi\).
+    </div>
+
+    <div class="example-ast">
+      A refinement of \(\pi = \big\{0, \frac{1}{4}, \frac{1}{2}, 1\big\}\) is \(\pi' = \big\{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\big\}\).
+    </div>
+
+    We denote by
+    \[
+    \pi = \pi_1 \cup \pi_2
+    \]
+    the partition \(\pi\) consisting of all the points in \(\pi_1\) together with all the points of \(\pi_2\), arranged in increasing order.
+
+    <div class="example-ast">
+      Let \(\pi_1 = \{0, \frac{1}{2}, 1\}\) and \(\pi_2 = \{0, \frac{1}{4}, \frac{3}{4}, 1\}\) be partitions of \([0, 1]\). Then
+      \[
+      \pi = \pi_1 \cup \pi_2 = \bigg\{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\bigg\}.
+      \]
+    </div>
+
+    <div class="definition-ast">
+      Let \(f(x)\) be a bounded function on \([a, b]\), and \(\pi\) a partition of \([a, b]\). Define
+      \[
+      M_i = \sup\{f(x) : x_{i-1} \leq x \leq x_i\}
+      \]
+      and
+      \[
+      m_i = \inf\{f(x) : x_{i-1} \leq x \leq x_i\}.
+      \]
+      The <strong>upper Darboux sum</strong> is
+      \[
+      U(f, \pi) = \sum_{i=1}^n M_i \Delta x_i
+      \]
+      and the <strong>lower Darboux sum</strong> is
+      \[
+      L(f, \pi) = \sum_{i=1}^n m_i \Delta x_i.
+      \]
+    </div>
+  </main>
+</body>
+</html>

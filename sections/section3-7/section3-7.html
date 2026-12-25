@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Extreme Value Theorem</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+  <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+</head>
+<body>
+  <main>
+    <h3>3.7 The Extreme Value Theorem</h3>
+
+    <div class="definition-ast">
+      Let \(f(x)\) be a function defined on a set \(D\).
+      <ol class="paren-list">
+        <li>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+            <div style="flex: 0 0 60%;">
+              \(f(x)\) is <strong>bounded above</strong> iff there exists \(M \in \mathbb{R}\) such that
+              \[
+              f(x) \leq M \qquad \forall x \in D.
+              \]
+            </div>
+            <div style="flex: 0 0 40%;">
+              <script type="text/tikz"> 
+                \begin{tikzpicture}
+                %Axes
+                \draw[thick,-latex] (0,0.25)--(5,0.25);
+                \draw[thick,-latex] (0.25,0)--(0.25,3);
+                %Function f(x)
+                \draw[ultra thick,color=magenta] (0.5,1.25) .. controls (1.5,2.75) and (3.5,2.75) .. (4.5,1.25);
+                \draw node at (5,1.5) {\(f(x)\)};
+                %Upper bound
+                \draw[ultra thick,dashed,color=blue] (0.25,2.75)--(4.5,2.75);
+                \draw node at (5,2.75) {\(M\)};
+                \end{tikzpicture}
+              </script>  
+            </div>
+          </div>
+        </li>
+        <li>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+            <div style="flex: 0 0 60%;">
+              \(f(x)\) is <strong>bounded below</strong> iff there exists \(m \in \mathbb{R}\) such that
+              \[
+              m \leq f(x) \qquad \forall x \in D.
+              \]
+            </div>
+            <div style="flex: 0 0 40%;">
+              <script type="text/tikz"> 
+                \begin{tikzpicture}
+                %Axes
+                \draw[thick,-latex] (0,0.25)--(5,0.25);
+                \draw[thick,-latex] (0.25,0)--(0.25,3);
+                %Function f(x)
+                \draw[ultra thick,color=magenta] (0.5,1.25) .. controls (1.5,2.75) and (3.5,2.75) .. (4.5,1.25);
+                \draw node at (5,1.5) {\(f(x)\)};
+                %Lower bound
+                \draw[ultra thick,dashed,color=blue] (0.25,0.75)--(4.5,0.75);
+                \draw node at (5,0.75) {\(m\)};
+                \end{tikzpicture}
+              </script>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+            <div style="flex: 0 0 60%;">
+              \(f(x)\) is <strong>bounded</strong> iff there exists \(M \geq 0\) such that
+              \[
+              |f(x)| \leq M \qquad \forall x \in D.
+              \]
+            </div>
+            <div style="flex: 0 0 40%;">
+              <script type="text/tikz"> 
+                \begin{tikzpicture}
+                %Axes
+                \draw[thick,-latex] (0,0.25)--(5,0.25);
+                \draw[thick,-latex] (0.25,0)--(0.25,3);
+                %Function f(x)
+                \draw[ultra thick,color=magenta] (0.5,1.25) .. controls (1.5,2.75) and (3.5,2.75) .. (4.5,1.25);
+                \draw node at (5,1.5) {\(f(x)\)};
+                %Upper and lower bounds
+                \draw[ultra thick,dashed,color=blue] (0.25,2.75)--(4.5,2.75);
+                \draw node at (5,2.75) {\(M\)};
+                \draw[ultra thick,dashed,color=blue] (0.25,0.75)--(4.5,0.75);
+                \draw node at (5,0.75) {\(-M\)};
+                \end{tikzpicture}
+              </script>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="theorem-ast">
+      A continuous function on a closed and bounded interval is bounded.
+    </div>
+
+    <div class="proof">
+      Let \(f(x)\) be continuous on \([a, b]\). We do a proof by contradiction and suppose that \(f(x)\) is not bounded on \([a, b]\). Then for every \(n \in \mathbb{N}\), there exists \(x_n \in [a, b]\) such that
+      \[
+      |f(x_n)| > n.
+      \]
+      The sequence \(\{x_n\}\) is bounded since \(a \leq x_n \leq b\) for all \(n\). By the Bolzano–Weierstrass Theorem, there is a convergent subsequence \(\{x_{n_k}\}\) such that \(\lim x_{n_k} = c\). Since \(a \leq x_{n_k} \leq b\) for all \(k \in \mathbb{N}\), \(a \leq c \leq b\). Since \(f\) is continuous at \(c\), \(\lim |f(x_{n_k})| = |f(c)| &lt; \infty\). But by construction \(\lim |f(x_{n_k})| = \infty\), which is a contradiction. Thus, \(f(x)\) is bounded.
+    </div>
+
+    <div class="definition-ast">
+      A function \(f(x)\) defined on a set \(D\) is said to <strong>attain a maximum at \(c \in D\)</strong> iff
+      \[
+      f(x) \leq f(c) \qquad \forall x \in D.
+      \]
+    </div>
+
+    <div class="theorem-ast" title="Extreme Value Theorem">
+      A continuous function on a closed and bounded interval \([a, b]\) attains a maximum at some point in \([a, b]\).
+    </div>
+
+    <div class="proof">
+      Let \(f(x)\) be continuous on \([a, b]\). The number
+      \[
+      M = \sup\{f(x) : a \leq x \leq b\}
+      \]
+      is finite by the previous theorem. We now show that \(f(x)\) attains the value \(M\) at some point of \([a, b]\).
+
+      <p>Since the supremum of a set is the limit of a sequence of points in the set, there exists a sequence of points \(\{x_n\} \subset [a, b]\) such that \(\lim f(x_n) = M\).</p>
+
+      <p class="no-indent">By the Bolzano–Weierstrass Theorem, \(\{x_n\}\) has a converging subsequence \(\{x_{n_k}\}\) with \(\lim x_{n_k} = c \in [a, b]\). Since \(\{x_{n_k}\}\) is a subsequence of \(\{x_n\}\),</p>
+      \[
+      \lim f(x_{n_k}) = M.
+      \]
+      <p class="no-indent">By continuity of \(f(x)\),</p>
+      \[
+      M = \lim f(x_{n_k}) = f(c).
+      \]
+    </div>
+
+    <div class="definition-ast">
+      A function \(f(x)\) defined on a set \(D\) is said to <strong>attain a minimum at \(c \in D\)</strong> iff
+      \[
+      f(x) \geq f(c) \qquad \forall x \in D.
+      \]
+    </div>
+
+    <div class="corollary-ast">
+      A continuous function on a closed and bounded interval \([a, b]\) attains a minimum at a point in \([a, b]\).
+    </div>
+  </main>
+</body>
+</html>

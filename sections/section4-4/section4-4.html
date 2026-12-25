@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Mean Value Theorem</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>4.4 The Mean Value Theorem</h3>
+
+    <div class="theorem-ast" title="Rolle's Theorem">
+      Let \(f(x)\) be continuous on \([a, b]\), differentiable on \((a, b)\), and suppose that
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+        <div style="flex: 0 0 60%;">
+          \[
+          f(a) = f(b) = 0.
+          \]
+          Then there is a point \(c\) in \((a, b)\) where
+          \[
+          f'(c) = 0.
+          \]
+        </div>
+        <div style="flex: 0 0 40%;">
+          <img src="figures/rolle.png" alt="Rolle's Theorem" style="width: 90%; margin: 0 auto;">
+        </div>
+      </div>
+    </div>
+
+    <div class="proof">
+      Since \(f(x)\) is continuous on \([a, b]\), by the Extreme Value Theorem \(f(x)\) has a maximum and a minimum on \([a, b]\). If both of these occur at \(a\) and \(b\), then \(f(x) = 0\) since its maximum and minimum values are both zero. In this case \(f'(c) = 0\) \(\forall c \in (a, b)\).
+
+      Otherwise, \(f(x)\) has an extremum at \(c \in (a, b)\). By the Critical Point Theorem, \(f'(c) = 0\).
+    </div>
+
+    <p>If we remove the condition that \(f(a) = f(b) = 0\) in Rolle's Theorem, we then obtain the Mean Value Theorem.</p>
+
+    <div class="theorem-ast" title="Mean Value Theorem">
+      Let \(f(x)\) be continuous on \([a, b]\) and differentiable on \((a, b)\). Then there is a point \(c\) in \((a, b)\) where
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.75rem 0;">
+        <div style="flex: 0 0 60%;">
+          \[
+          f'(c) = \frac{f(b) - f(a)}{b - a}.
+          \]
+        </div>
+        <div style="flex: 0 0 40%;">
+          <img src="figures/mean_value.png" alt="Mean Value Theorem" style="width: 70%; margin: 0 auto;">
+        </div>
+      </div>
+    </div>
+
+    <div class="proof">
+      To be done in class.
+    </div>
+
+    <div class="corollary-ast">
+      If
+      \[
+      f'(x) = 0 \qquad \forall x \in (a, b),
+      \]
+      then there is a constant \(C\) such that
+      \[
+      f(x) = C \qquad \forall x \in (a, b).
+      \]
+    </div>
+
+    <div class="proof">
+      Let \(a < x < y < b\). By the Mean Value Theorem, there is \(c \in (x, y)\) such that
+      \[
+      \frac{f(x) - f(y)}{x - y} = f'(c) = 0.
+      \]
+      Therefore
+      \[
+      f(x) - f(y) = 0 \qquad \text{which is equivalent to} \qquad f(x) = f(y).
+      \]
+      Since \(x\) and \(y\) are arbitrary points in \((a, b)\), the last equality implies that \(f(x)\) has the same value for all \(x \in (a, b)\), thus \(f(x) = C\) is constant.
+    </div>
+
+    <div class="corollary-ast">
+      If
+      \[
+      f'(x) > 0 \qquad \forall x \in (a, b),
+      \]
+      then \(f(x)\) is strictly increasing on \((a, b)\).
+    </div>
+
+    <div class="proof">
+      Let \(a < x < y < b\). By the Mean Value Theorem, there is \(c \in (x, y)\) such that
+      \[
+      \frac{f(y) - f(x)}{y - x} = f'(c) > 0.
+      \]
+      Since \(y - x > 0\), the last inequality implies that \(f(y) - f(x) > 0\), which is equivalent to \(f(y) > f(x)\), i.e., \(f(x)\) is strictly increasing.
+    </div>
+  </main>
+</body>
+</html>

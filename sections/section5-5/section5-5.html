@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uniform Continuity</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>5.5 Uniform Continuity</h3>
+
+    <p>Consider the following example.</p>
+
+    <div class="example-ast">
+      Show that \(f(x) = x^2\) is continuous on \(\mathbb{R}\).
+    </div>
+
+    <div class="solution">
+      Fix \(y \in \mathbb{R}\). We now show that \(f(x)\) is continuous at \(y\). Let \(\epsilon > 0\). We are searching for \(\delta > 0\) such that
+      \[
+      |x^2 - y^2| < \epsilon \qquad \text{whenever} \qquad |x - y| < \delta.
+      \]
+      First,
+      \[
+      |x^2 - y^2| = |x + y||x - y| \leq (|x| + |y|)|x - y|.
+      \]
+      Restricting \(\delta \leq 1\), we find
+      \[
+      |x| - |y| \leq |x - y| < \delta \leq 1
+      \]
+      and therefore \(|x| < 1 + |y|\). Thus when \(|x - y| < \delta \leq 1\)
+      \[
+      |x^2 - y^2| \leq (|x| + |y|)|x - y| < (1 + 2|y|)|x - y| < (1 + 2|y|)\delta = \epsilon.
+      \]
+      Choosing \(\delta = \min\bigg\{1, \frac{\epsilon}{1 + 2|y|}\bigg\}\), we have
+      \[
+      |x^2 - y^2| < \epsilon \qquad \text{whenever} \qquad |x - y| < \delta = \min\bigg\{1, \frac{\epsilon}{1 + 2|y|}\bigg\}.
+      \]
+    </div>
+
+    <p>Note that \(\delta\) depends on \(y\) and \(\epsilon\). This is typically the case when proving continuity, yes \(\delta\) will depend on \(\epsilon\), but also the point at which we are proving continuity.</p>
+
+    <p>Though in some cases, the dependence on \(y\) can be eliminated! For example, consider \(f(x) = x^2\) on \([-10, 10].\)  Then, for \(x, y \in [-10, 10]\)
+    \[
+    |x + y| \leq |x| + |y| \leq 10 + 10 = 20.
+    \]
+    Thus, given \(\epsilon > 0\), we can use \(\delta = \min\big\{1, \frac{\epsilon}{20}\big\}\) in the previous example. The important observation here is that \(\delta\) is independent of \(y\) (or uniform).</p>
+
+    <div class="definition-ast" id="uniform-continuity-definition">
+      A function \(f\) on a set \(D\) is <strong>uniformly continuous on \(D\)</strong> iff for every \(\epsilon > 0\) there exists \(\delta > 0,\) such that
+      \[
+      |f(x) - f(y)| < \epsilon \qquad \text{whenever} \qquad |x - y| < \delta
+      \]
+      and \(x, y \in D\).
+    </div>
+
+    The key fact in the definition above is that \(\delta\) is independent of \(x\) and \(y\)! Let's see an example.
+
+    <div class="example-ast">
+      Show that \(f(x) = \sqrt{x}\) is uniformly continuous on \([1, \infty)\).
+    </div>
+
+    <div class="solution">
+      Let \(\epsilon > 0\) and \(x, y \in [1, \infty)\). We are searching for \(\delta > 0\), independent of \(x, y\), such that
+      \[
+      |f(x) - f(y)| < \epsilon \qquad \text{whenever} \qquad |x - y| < \delta.
+      \]
+      Consider
+      \[
+      |f(x) - f(y)| = |\sqrt{x} - \sqrt{y}| = \bigg|(\sqrt{x} - \sqrt{y}) \cdot \frac{\sqrt{x} + \sqrt{y}}{\sqrt{x} + \sqrt{y}}\bigg| = \bigg|\frac{x - y}{\sqrt{x} + \sqrt{y}}\bigg| < \frac{\delta}{\sqrt{x} + \sqrt{y}}.
+      \]
+      When \(x, y \in [1, \infty)\), \(\sqrt{x} + \sqrt{y} \geq 2\) so that \(\frac{1}{\sqrt{x} + \sqrt{y}} \leq \frac{1}{2}\). Therefore,
+      \[
+      |\sqrt{x} - \sqrt{y}| < \frac{\delta}{\sqrt{x} + \sqrt{y}} \leq \frac{\delta}{2} = \epsilon.
+      \]
+      Let \(\delta = 2\epsilon\). Then
+      \[
+      |\sqrt{x} - \sqrt{y}| < \epsilon \qquad \text{whenever} \qquad |x - y| < \delta = 2\epsilon,
+      \]
+      which shows that \(f(x) = \sqrt{x}\) is uniformly continuous on \([1, \infty)\).
+    </div>
+
+    <div class="theorem-ast">
+      If \(f\) is continuous on a closed and bounded interval \([a, b]\), then \(f\) is uniformly continuous on \([a, b]\).
+    </div>
+
+    <div class="proof">
+      We prove the theorem using a proof by contradiction. The negation is
+      <blockquote>
+        Let \(f\) be continuous on \([a, b]\) and not uniformly continuous on \([a, b]\).
+      </blockquote>
+      Since \(f\) is not uniformly continuous on \([a, b]\), there is some \(\epsilon > 0\) such that for every \(\delta > 0\), there are points \(x, y \in [a, b]\) with \(|x - y| < \delta\) such that
+      \[
+      |f(x) - f(y)| \geq \epsilon.
+      \]
+      Choose \(\delta = \frac{1}{n}\), then there exist \(x_n\) and \(y_n\) such that
+      \[
+      |f(x_n) - f(y_n)| \geq \epsilon \qquad \text{and} \qquad |x_n - y_n| < \frac{1}{n}.
+      \]
+      Since \(\{x_n\} \subset [a, b]\), it is bounded. By the Bolzano–Weierstrass Theorem, \(\{x_n\}\) has a subsequence \(\{x_{n_k}\}\) converging to \(c \in [a, b]\). Moreover,
+      \[
+      \lim y_{n_k} = \lim[x_{n_k} + (y_{n_k} - x_{n_k})] = c + 0 = c.
+      \]
+      Since \(f\) is continuous,
+      \[
+      0 = |f(c) - f(c)| = \lim |f(x_{n_k}) - f(y_{n_k})| \geq \epsilon > 0,
+      \]
+      Thus, \(0 > 0\), which is a contradiction. Therefore, \(f(x)\) is uniformly continuous.
+    </div>
+  </main>
+</body>
+</html>

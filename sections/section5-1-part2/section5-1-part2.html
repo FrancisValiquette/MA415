@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Riemann Integral (Part 2)</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>5.1 The Riemann Integral (Part 2)</h3>
+
+    <div class="lemma-ast" id="lemma-lower-and-upper-sums">
+      <ol class="paren-list">
+        <li>If \(\pi' \supset \pi\), then
+          \[
+          L(\pi) \leq L(\pi') \leq U(\pi') \leq U(\pi).
+          \]
+        </li>
+        <li>For any two partitions \(\pi\) and \(\pi'\),
+          \[
+          L(\pi') \leq U(\pi)
+          \]
+        </li>
+        <li>
+          \[
+          -U(-f, \pi) = L(f, \pi).
+          \]
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof">
+      <ol class="paren-list">
+        <li>It suffices to show the result when \(\pi' = \pi \cup \{c\}\), where \(x_{k-1} < c < x_k\). In this case, \(U(\pi')\) is obtained from \(U(\pi)\) by replacing
+          <span id="original-term">\[ M_k \Delta x_k \]</span>
+          by
+          <span id="new-term">\[ M_k^{(1)}(c - x_{k-1}) + M_k^{(2)}(x_k - c) \]</span>
+          where
+          \[
+          M_k^{(1)} = \sup\{f(x) : x_{k-1} \leq x \leq c\}, \qquad M_k^{(2)} = \sup\{f(x) : c \leq x \leq x_k\}.
+          \]
+          Since \(M_k^{(1)} \leq M_k\) and \(M_k^{(2)} \leq M_k\), the first expression is \(\leq\) the second. So \(U(\pi') \leq U(\pi)\). A similar argument yields \(L(\pi) \leq L(\pi')\).
+        </li>
+        <li>The partitions \(\pi\) and \(\pi'\) have a common refinement \(\pi \cup \pi'\). Therefore,
+          \[
+          L(\pi') \leq L(\pi \cup \pi') \leq U(\pi \cup \pi') \leq U(\pi)
+          \]
+          by (a).
+        </li>
+        <li>This follows from the fact that for any set \(S\), \(\sup(-S) = -\inf S\).</li>
+      </ol>
+    </div>
+
+    <div class="definition-ast">
+      Define the <strong>lower integral</strong> of \(f\) to be
+      \[
+      \underline{I} = \int_a^b f(x)\, dx = \sup_{\pi}\, L(f, \pi)
+      \]
+      and the <strong>upper integral</strong> of \(f\) to be
+      \[
+      \overline{I} = \overline{\int_a^b} f(x)\, dx = \inf_{\pi}\, U(f, \pi).
+      \]
+    </div>
+
+    By <a href="#lemma-lower-and-upper-sums">Lemma</a> Part (b),
+    \[
+    \underline{I} \leq \overline{I}.
+    \]
+    The function \(f(x)\) is integrable when we have equality.
+
+    <div class="definition-ast">
+      Let \(f(x)\) be a bounded function on \([a, b]\). We say that \(f(x)\) is <strong>integrable</strong> iff
+      \[
+      \sup_{\pi}\, L(f, \pi) = \inf_{\pi}\, U(f, \pi).
+      \]
+      The number
+      \[
+      I = \sup_{\pi}\, L(f, \pi) = \inf_{\pi}\, U(f, \pi)
+      \]
+      is called the <strong>Riemann integral</strong> of \(f\) over \([a, b]\), and is denoted by
+      \[
+      I = \int_a^b f(x)\, dx.
+      \]
+    </div>
+  </main>
+</body>
+</html>

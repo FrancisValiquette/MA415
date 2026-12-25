@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrability of Continuous Functions and The Fundamental Theorem of Calculus</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>5.6 Integrability of Continuous Functions</h3>
+
+    <div class="theorem-ast">
+      If \(f(x)\) is continuous on \([a, b]\), then \(f(x)\) is integrable on \([a, b]\).
+    </div>
+
+    <div class="proof">
+      Let \(\epsilon > 0\). Since \(f\) is continuous on a closed and bounded interval \([a, b]\), it is uniformly continuous. Therefore, we can choose \(\delta > 0\) such that
+      \[
+      |f(x) - f(y)| < \frac{\epsilon}{2(b - a)} \qquad \text{whenever} \qquad |x - y| < \delta.
+      \]
+      Let \(\pi\) be a partition with \(|\pi| < \delta\). Then
+      \[
+      M_k - m_k \leq \frac{\epsilon}{2(b - a)}.
+      \]
+      Hence,
+      \[
+      \begin{aligned}
+      U(f, \pi) - L(f, \pi) &amp;= \sum_{k=1}^n (M_k - m_k)\Delta x_k \\
+      &amp;\leq \frac{\epsilon}{2(b - a)} \sum_{k=1}^n \Delta x_k = \frac{\epsilon}{2(b - a)} \cdot (b - a) = \frac{\epsilon}{2} < \epsilon.
+      \end{aligned}
+      \]
+      Thus, by Riemann's Integrability Condition, \(f(x)\) is integrable.
+    </div>
+
+    <h3>5.8 The Fundamental Theorem of Calculus</h3>
+
+    <div class="theorem-ast" title="Fundamental Theorem of Calculus">
+      Let \(f(x)\) be differentiable and assume \(f'(x)\) is integrable on \([a, b]\). Then
+      \[
+      \int_a^b f'(x)\, dx = f(b) - f(a).
+      \]
+    </div>
+
+    <div class="proof">
+      Let \(\pi = \{x_0 = a < x_1 < x_2 < \cdots < x_n = b\}\) be a partition of \([a, b]\). Then
+      \[
+      f(b) - f(a) = \sum_{k=1}^n [f(x_k) - f(x_{k-1})].
+      \]
+      By the Mean Value Theorem, there exists \(c_k \in (x_{k-1}, x_k)\) such that
+      \[
+      f(x_k) - f(x_{k-1}) = f'(c_k)\Delta x_k, \qquad \text{where} \qquad \Delta x_k = x_k - x_{k-1}.
+      \]
+      Thus,
+      \[
+      f(b) - f(a) = \sum_{k=1}^n f'(c_k)\Delta x_k \to \int_a^b f'(x)\, dx
+      \]
+      as \(|\pi| \to 0\).
+    </div>
+  </main>
+</body>
+</html>
