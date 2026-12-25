@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limits</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h2>2 Limits</h2>
+
+    <h3>2.1 Sequences</h3>
+
+    <div class="definition-ast">
+      A <strong>sequence</strong> is an infinite list of numbers
+      \[
+      a_1, a_2, \ldots, a_n, \ldots
+      \]
+      denoted \(\{a_n\}_{n=1}^\infty = \{a_n\}\).
+    </div>
+
+    <p>One way to define a sequence is to give a formula for the \(n\)<sup>th</sup> term.</p>
+
+    <div class="example-ast">
+      The sequence of even natural numbers \(2, 4, 6, 8, \ldots\) is defined by the formula
+      \[
+      a_n = 2n.
+      \]
+    </div>
+
+    <p class="no-indent">A sequence can also be defined <strong>inductively/recursively</strong> by</p>
+    <ol>
+      <li>defining the first term \(a_1\) (or the first few terms), and</li>
+      <li>giving a formula for computing the \(n\)<sup>th</sup> term from the preceding ones.</li>
+    </ol>
+
+    <div class="example-ast">
+      The sequence \(2, 4, 6, \ldots\), is defined inductively by
+      \[
+      a_1 = 2, \qquad a_n = a_{n-1} + 2.
+      \]
+    </div>
+
+    <h3>2.2 The Limit of a Sequence</h3>
+
+    <p>Consider the sequence \(\{a_n = \frac{1}{n}\}\). Then</p>
+    \[
+    \begin{array}{c|c c c c}
+    n &amp; 1 &amp; 10 &amp; 100 &amp; 1000 \\
+    \hline
+    a_n &amp; 1 &amp; 0.1 &amp; 0.01 &amp; 0.001
+    \end{array}
+    \]
+    <p>As \(n\) increases, \(a_n\) decreases towards 0. We write</p>
+    \[
+    \lim a_n = 0.
+    \]
+    <p>Note that \(a_n\) is never equal to zero, but it approaches 0 as \(n\) increases. Thus, no matter how small \(\epsilon &gt; 0\) is, we can always find an \(N \in \mathbb{N}\) such that for all \(n \geq N\)</p>
+    \[
+    |a_n - 0| &lt; \epsilon.
+    \]
+
+    <div class="definition-ast">
+      The sequence \(\{a_n\}\) is said to converge to \(L\) iff for every \(\epsilon &gt; 0\), there is \(N \in \mathbb{N}\) such that
+      \[
+      |a_n - L| &lt; \epsilon \qquad \text{whenever} \qquad n \geq N.
+      \]
+      We then use the notation
+      \[
+      \lim a_n = L \qquad \text{or} \qquad \lim_{n\to\infty} a_n = L \qquad \text{or} \qquad a_n \to L \quad \text{as} \quad n \to \infty.
+      \]
+    </div>
+
+   <center>
+    <figure>
+      <img src="figures/sequence_limit.png" alt="Limit of a sequence">
+    </figure>
+  </center> 
+
+    <div class="example-ast">
+      Prove that \(\lim \frac{1}{n} = 0\).
+    </div>
+
+    <div class="proof">
+      Let \(\epsilon &gt; 0\). We are searching for \(N \in \mathbb{N}\) such that
+      \[
+      \bigg|\frac{1}{n} - 0\bigg| &lt; \epsilon \qquad \text{whenever} \qquad n \geq N.
+      \]
+      Starting with the left-hand side of the inequality
+      \[
+      \bigg|\frac{1}{n} - 0\bigg| = \bigg|\frac{1}{n}\bigg| = \frac{1}{n} \leq \frac{1}{N} &lt; \epsilon.
+      \]
+      Thus, let \(N \in \mathbb{N}\) such that
+      \[
+      N &gt; \frac{1}{\epsilon}.
+      \]
+      Therefore, for all \(n \geq N &gt; \frac{1}{\epsilon}\), we have
+      \[
+      \bigg|\frac{1}{n} - 0\bigg| = \frac{1}{n} \leq \frac{1}{N} &lt; \epsilon.
+      \]
+      This proves that \(\lim \frac{1}{n} = 0\).
+    </div>
+
+    <div class="example-ast">
+      Show that
+      \[
+      \lim \frac{\cos n + 3 \sin n}{n^2 + n - 60} = 0.
+      \]
+    </div>
+
+    <div class="solution">
+      Let \(\epsilon &gt; 0\). We are searching for \(N \in \mathbb{N}\) such that
+      \[
+      \bigg|\frac{\cos n + 3 \sin n}{n^2 + n - 60} - 0\bigg| &lt; \epsilon \qquad \text{whenever} \qquad n \geq N.
+      \]
+      Starting with the left-hand side of the inequality
+      \[
+      \bigg|\frac{\cos n + 3 \sin n}{n^2 + n - 60} - 0\bigg| \leq \frac{|\cos n| + 3|\sin n|}{|n^2 + n - 60|} \leq \frac{4}{|n^2 + n - 60|} = \frac{4}{n^2 + n - 60}
+      \]
+      for \(n \geq 8\). Also,
+      \[
+      \frac{4}{n^2 + n - 60} \leq \frac{4}{n^2} \qquad \text{when} \qquad n \geq 60.
+      \]
+      Therefore, for \(n \geq N\)
+      \[
+      \bigg|\frac{\cos n + 3 \sin n}{n^2 + n - 60} - 0\bigg| \leq \frac{4}{n^2} \leq \frac{4}{N^2} &lt; \epsilon \quad \iff \quad \frac{2}{\sqrt{\epsilon}} &lt; N.
+      \]
+      Thus, choosing \(N \in \mathbb{N}\) such that \(N &gt; \max\bigg\{60, \frac{2}{\sqrt{\epsilon}}\bigg\}\), we have that for all \(n \geq N\)
+      \[
+      \bigg|\frac{\cos n + 3 \sin n}{n^2 + n - 60} - 0\bigg| \leq \frac{4}{n^2} \leq \frac{4}{N^2} &lt; \epsilon,
+      \]
+      which shows that \(\displaystyle \lim \frac{\cos n + 3 \sin n}{n^2 + n - 60} = 0\).
+    </div>
+  </main>
+</body>
+</html>

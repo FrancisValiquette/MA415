@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Properties of Limits</title>
+  <link rel="stylesheet" href="../../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h3>2.3 Properties of Limits</h3>
+
+    <div class="theorem-ast" title="Uniqueness">
+      The limit of a sequence is unique if it exists.
+    </div>
+
+    <div class="proof">
+      We show that if \(\lim a_n = L\) and \(\lim a_n = M\), then \(L = M\). Let \(\epsilon > 0\). By the limit definition, there exists \(N_1 \in \mathbb{N}\) such that
+      \[|a_n - L| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad n \geq N_1.\]
+      Similarly, there exists \(N_2 \in \mathbb{N}\) such that
+      \[|a_n - M| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad n \geq N_2.\]
+      Then, for \(n \geq N = \max\{N_1, N_2\}\), we have, using the triangle inequality,
+      \[0 \leq |L - M| = |L - a_n + a_n - M| \leq |a_n - L| + |a_n - M| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.\]
+      The last inequality forces \(|L - M| = 0\), which implies that \(L = M\).
+    </div>
+
+    <div class="definition-ast">
+      A sequence \(\{a_n\}\) is bounded iff there exists \(M \geq 0\) such that \(|a_n| \leq M\) for all \(n \in \mathbb{N}\).
+    </div>
+
+    <p>To illustrate the previous definition, consider the sequence whose elements are given by \(a_n = \frac{(-1)^n n}{2n+1}\). This sequence is bounded, since for all \(n \in \mathbb{N}\),</p>
+    \[|a_n| = \bigg|\frac{(-1)^n n}{2n+1}\bigg| = |-1|^n \cdot \frac{n}{2n+1} = \frac{n}{2n+1} < \frac{n}{2n} = \frac{1}{2}.\]
+    <p class="no-indent">Thus, all the terms of the sequence are between \(-\frac{1}{2}\) and \(\frac{1}{2}\), i.e., \(-\frac{1}{2} < a_n < \frac{1}{2}\) for all \(n \in \mathbb{N}\).</p>
+
+    <div class="theorem-ast">
+      Every convergent sequence is bounded.
+    </div>
+
+    <div class="proof">
+      Assume \(\lim a_n = L\) and let \(\epsilon = 1\). By the limit definition, there exists \(N \in \mathbb{N}\) such that for all \(n \geq N\)
+      \[|a_n - L| < 1.\]
+      By the triangle inequality
+      \[|a_n| = |a_n - L + L| \leq |a_n - L| + |L| < 1 + |L|\]
+      if \(n \geq N\). For \(1 \leq n \leq N - 1\), we have
+      \[|a_n| \leq \max\{|a_1|, |a_2|, \ldots, |a_{N-1}|\}.\]
+      Therefore, for all \(n \geq 1\)
+      \[|a_n| \leq \max\big\{|a_1|, |a_2|, \ldots, |a_{N-1}|, 1 + |L|\big\}.\]
+    </div>
+
+    <div class="theorem-ast" title="Basic Limit Theorem">
+      If \(\lim a_n = L\) and \(\lim b_n = M\), then
+      <ol class="paren-list">
+        <li id="sequence-limit-property-1">\(\lim(a_n + b_n) = L + M\), and</li>
+        <li id="sequence-limit-property-2">\(\lim(a_n b_n) = LM\).</li>
+        <li>If in addition, \(M \neq 0\), then
+          \[
+          \lim \frac{a_n}{b_n} = \frac{L}{M}.
+          \]
+        </li>
+      </ol>
+    </div>
+
+    <div class="proof">
+      We start by proving (a). Let \(\epsilon > 0\). Since \(\lim a_n = L\), there exists \(N_a \in \mathbb{N}\) such that
+      \[
+      |a_n - L| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad n \geq N_a.
+      \]
+      Similarly, since \(\lim b_n = M\), there exists \(N_b \in \mathbb{N}\) such that
+      \[
+      |b_n - M| < \frac{\epsilon}{2} \qquad \text{whenever} \qquad n \geq N_b.
+      \]
+      Let \(N = \max\{N_a, N_b\}\). Then for \(n \geq N\), we have, using the triangle inequality,
+      \[
+      \begin{aligned}
+      |(a_n + b_n) - (L + M)| &= |(a_n - L) + (b_n - M)| \\
+      &\leq |a_n - L| + |b_n - M| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+      \end{aligned}
+      \]
+      This shows that \(\lim(a_n + b_n) = L + M\).
+
+      <p>We now consider the proof of (b). Since \(\lim a_n = L\), there exists \(N_a \in \mathbb{N}\) such that</p>
+      \[
+      |a_n - L| < \epsilon \qquad \text{whenever} \qquad n \geq N_a.
+      \]
+      <p class="no-indent">Similarly, since \(\lim b_n = M\), there exists \(N_b \in \mathbb{N}\) such that</p>
+      \[
+      |b_n - M| < \epsilon \qquad \text{whenever} \qquad n \geq N_b.
+      \]
+      <p class="no-indent">Let \(N = \max\{N_a, N_b\}\). Then for \(n \geq N\), we have, using the triangle inequality,</p>
+      \begin{align*}
+      |a_n b_n - LM| &= |a_n b_n - a_n M + a_n M - LM| \\
+      &= |a_n(b_n - M) + (a_n - L)M| \\
+      &\leq |a_n(b_n - M)| + |(a_n - L)M| \\
+      &= |a_n||b_n - M| + |a_n - L||M| \\
+      &< |a_n|\epsilon + \epsilon M = \epsilon(|a_n| + M).
+      \end{align*}
+      <p class="no-indent">Since \(\lim a_n = L\), the sequence is bounded. Therefore, there exists \(A \geq 0\) such that</p>
+      \[
+      |a_n| \leq A \qquad \forall n \in \mathbb{N}.
+      \]
+      <p class="no-indent">Then</p>
+      \[
+      |a_n b_n - LM| < \epsilon(|a_n| + M) \leq \epsilon(A + M)
+      \]
+      showing that \(\lim a_n b_n = LM\).
+    </div>
+  </main>
+</body>
+</html>

@@ -12,7 +12,7 @@
     <h2>1.6 The Archimedean Property</h2>
 
     <div class="theorem-ast" title="Archimedean Property">
-      For every real number \(a\) there exists a natural number \(n\) such that \(a &lt; n\).
+      For every real number \(a\) there exists a natural number \(n\) such that \(a < n\).
     </div>
 
     <div class="proof">
@@ -24,35 +24,35 @@
     </div>
 
     <div class="corollary-ast" id="cor-archimedean-property">
-      For every positive real number \(a\) there exists a natural number \(n\) such that \(0 &lt; \frac{1}{n} &lt; a\).
+      For every positive real number \(a\) there exists a natural number \(n\) such that \(0 < \dfrac{1}{n} < a\).
     </div>
 
     <div class="theorem-ast">
-      Given \(a &lt; b\), there is a rational number \(r\) such that \(a &lt; r &lt; b\).
+      Given \(a < b\), there is a rational number \(r\) such that \(a < r < b\).
     </div>
 
     <div class="proof">
-      Let \(a &lt; b\). Then \(b - a &gt; 0\) and by the corollary to the Archimedean Property, there exists a natural number \(n\) such that
+      Let \(a < b\). Then \(b - a > 0\) and by the corollary to the Archimedean Property, there exists a natural number \(n\) such that
       \[
-      0 &lt; \frac{1}{n} &lt; b - a.
+      0 < \dfrac{1}{n} < b - a.
       \]
       Introduce the set of integers
       \[
-      S = \bigg\{k : \frac{k}{n} &lt; b\bigg\} \subset \mathbb{Z}.
+      S = \bigg\{k : \dfrac{k}{n} < b\bigg\} \subset \mathbb{Z}.
       \]
-      Note, \(S \neq \emptyset\) since there are infinitely many integers \(k\) such that \(k &lt; bn\). Next, \(S\) is bounded above since
+      Note, \(S \neq \emptyset\) since there are infinitely many integers \(k\) such that \(k < bn\). Next, \(S\) is bounded above since
       \[
-      k &lt; nb \qquad \text{for all} \qquad k \in S.
+      k < nb \qquad \text{for all} \qquad k \in S.
       \]
       Thus \(S\) has a least upper bound \(m\). Since \(S \subset \mathbb{Z}\), \(m \in S\). The number \(m\) satisfies the inequalities
       \[
-      \frac{m}{n} &lt; b \leq \frac{m + 1}{n}.
+      \frac{m}{n} < b \leq \frac{m + 1}{n}.
       \]
       Also
       \[
-      a = b - (b - a) &lt; b - \frac{1}{n} \leq \frac{m + 1}{n} - \frac{1}{n} = \frac{m}{n}.
+      a = b - (b - a) < b - \frac{1}{n} \leq \frac{m + 1}{n} - \frac{1}{n} = \frac{m}{n}.
       \]
-      Therefore \(r = \frac{m}{n}\) lies between \(a\) and \(b\).
+      Therefore \(r = \dfrac{m}{n}\) lies between \(a\) and \(b\).
     </div>
   </main>
 </body>
