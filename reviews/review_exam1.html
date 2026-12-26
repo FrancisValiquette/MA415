@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MA 415 — Real Analysis (Review Problems — Exam 1)</title>
+  <link rel="stylesheet" href="../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h1 style="font-size: 1.75rem; line-height: 2.2rem; margin-bottom: 1.5rem;">MA 415 &ndash; Real Analysis<br>(Review Problems &ndash; Exam 1)</h1>
+
+    <div class="question">
+      Use induction to prove the following statements.
+      <ol class="paren-list">
+        <li>\(1^2 + 2^2 + 3^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}\) for all \(n\) in \(\mathbb{N}\).</li>
+        <li>\(4 \mid (3^{2n} + 11)\) for all \(n \in \mathbb{N}\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Prove that
+      \[
+      n! \leq n^n
+      \]
+      for any integer \(n \geq 1\).
+    </div>
+
+    <div class="question">
+      Show that for all \(n \in \mathbb{N}\), \(3^{4n} \bmod 10 = 1\).
+    </div>
+
+    <div class="question">
+      Show, using the field and order axioms, that
+      <ol class="paren-list">
+        <li>if \(x > 0\), then \(x^{-1} > 0\);</li>
+        <li>if \(0 < x < y\), then \(0 < y^{-1} < x^{-1}\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Show that the complex numbers \(\mathbb{C}\) is not an ordered field.
+    </div>
+
+    <div class="question">
+      Let \(x, y \in \mathbb{R}\) be two distinct real numbers, i.e. \(x \neq y\). Show that \(2xy < x^2 + y^2\). [<strong>Hint:</strong> Consider the quantity \((x - y)^2\).]
+    </div>
+
+    <div class="question">
+      True or false?
+      <blockquote>
+        Let \(a \in \mathbb{R}\), if \(0 \leq a\) then \(a \leq a^2\).
+      </blockquote>
+      <p class="no-indent">[<strong>Note:</strong> If true, prove the statement. If not, give a counterexample.]</p>
+    </div>
+
+    <div class="question">
+      <ol class="paren-list">
+        <li>
+          Let \(a\), \(b\), \(c\) and \(d\) be real numbers. Show that \(ab - cd = b(a - c) + c(b - d)\), and deduce that
+          \[
+          |ab - cd| \leq |b||a - c| + |c||b - d|.
+          \]
+        </li>
+        <li>
+          Let \(\epsilon\), \(K\) and \(L\) be positive real numbers, and suppose that \(|b| < K\), \(|c| < L\), \(|a - c| < \epsilon / (2K)\), \(|b - d| < \epsilon / (2L)\). Deduce that \(|ab - cd| < \epsilon\).
+        </li>
+      </ol>
+    </div>
+
+    <div class="question">
+      True or false:
+      <ol class="paren-list">
+        <li>\(A \subset B\), \(B\) bounded implies \(A\) bounded.</li>
+        <li>\(A \subset B\), \(A\) bounded implies \(B\) bounded.</li>
+        <li>\(A\) and \(B\) bounded sets of reals implies \(D = \{xy \mid x \in A, y \in B\}\) is bounded.</li>
+        <li>\(A\) a bounded set of reals numbers implies \(F = \{x^5 \mid x \in A\}\) is bounded.</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Suppose that \(A\) is a nonempty bounded set of real numbers, \(B\) is a nonempty bounded set of positive real numbers, and \(\alpha = \sup A\), \(\beta = \sup B\).
+      <ol class="paren-list">
+        <li>True or false? \(|\alpha| = \sup\{|x| : x \in A\}\)</li>
+        <li>True or false? \(\alpha + \beta = \sup\{x + y \mid x \in A, y \in B\}\)</li>
+        <li>True or false? \(\alpha - \beta = \sup\{x - y \mid x \in A, y \in B\}\)</li>
+        <li>True or false? \(\alpha \cdot \beta = \sup\{x \cdot y \mid x \in A, y \in B\}\)</li>
+        <li>True or false? \(\beta^2 = \sup\{y^2 \mid y \in B\}\)</li>
+      </ol>
+      <p class="no-indent">[<strong>Note:</strong> If true, prove the statement. If not, give a counterexample.]</p>
+    </div>
+
+    <div class="question">
+      Let \(A\) and \(B\) be non-empty sets of \(\mathbb{R}\) with the property that \(a \leq b\) for all \(a \in A\) and for all \(b \in B\).
+      <ol class="paren-list">
+        <li>Show that \(\sup A\) and \(\inf B\) exist.</li>
+        <li>Show that \(\sup A \leq \inf B\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Show, using the Archimedean Property, that the infimum of the set
+      \[
+      S = \bigg\{\frac{n}{n^2 - 1} : n \in \mathbb{N} \quad \text{and} \quad n > 1\bigg\}
+      \]
+      is \(0\). [<strong>Hint:</strong> \(\frac{n}{n^2 - 1} = \frac{1}{2}\big(\frac{1}{n+1} + \frac{1}{n-1}\big)\)]
+    </div>
+
+    <div class="question">
+      Suppose that \(M\) is an upper bound for the set \(S\). Suppose also that there is a sequence \(\{s_n\} \subset S\) such that \(M = \displaystyle \lim s_n\). Show that \(M = \sup S\).
+    </div>
+
+    <div class="question">
+      Show, using the limit definition, that
+      <ol class="paren-list" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem 1.5rem; list-style-position: inside; padding-left: 0;">
+        <li>\(\displaystyle \lim \frac{n^2}{n^2 + 1} = 1\)</li>
+        <li>\(\displaystyle \lim \frac{n^2 + 1}{n^2 + n} = 1\)</li>
+        <li>\(\displaystyle \lim \frac{\sqrt{n}}{n + 1} = 0\)</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      For each of the following, prove or give a counterexample.
+      <ol class="paren-list">
+        <li>If \(\{x_n\}\) converges to \(c\), then \(\{|x_n|\}\) converges to \(|c|\).</li>
+        <li>If \(\{|x_n|\}\) converges, then \(\{x_n\}\) is convergent.</li>
+        <li>\(\displaystyle \lim_{n\to\infty} x_n = 0\) iff \(\displaystyle \lim_{n\to\infty} |x_n| = 0\).</li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>

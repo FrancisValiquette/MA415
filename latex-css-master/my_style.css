@@ -500,6 +500,18 @@ dl dd {
   text-align: center;
 }
 
+/* Numbered Question */
+.question {
+  counter-increment: question;
+  display: block;
+  margin: 12px 0;
+}
+.question::before {
+  content: 'Question ' counter(question) '. ';
+  font-weight: bold;
+  font-style: normal;
+}
+
 /* Numbered Theorem */
 .theorem {
   counter-increment: theorem;
