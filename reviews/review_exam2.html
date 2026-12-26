@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MA 415 — Real Analysis (Review Problems — Exam 2)</title>
+  <link rel="stylesheet" href="../latex-css-master/my_style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h1 style="font-size: 1.75rem; line-height: 2.2rem; margin-bottom: 1.5rem;">MA 415 &ndash; Real Analysis<br>(Review Problems &ndash; Exam 2)</h1>
+
+    <div class="question">
+      Show, using the limit definition that \(\displaystyle \lim \frac{n^4 + 2n^2 + n + 1}{n + 1} = \infty\).
+    </div>
+
+    <div class="question">
+      <ol class="paren-list">
+        <li>Let \(\{a_n\}\) be a sequence such that \(\lim a_n = L > 0\). Show that there exists \(N \in \mathbb{N}\) such that \(a_n > L/2\) for all \(n \geq N\).</li>
+        <li>Let \(\{a_n\}\) and \(\{b_n\}\) be two sequences such that \(a_n > 0\), \(b_n > 0\) and \(\lim a_n = L > 0\), \(\lim b_n = \infty\). Show that \(\lim a_n b_n = \infty\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Consider the sequence \(\{x_n\}\) defined recursively by
+      \[
+      \begin{aligned}
+      x_1 &amp;= 1, \\
+      x_{n+1} &amp;= \frac{2x_n + 3}{4}, \qquad n \geq 1.
+      \end{aligned}
+      \]
+      <ol class="paren-list">
+        <li>Show, using mathematical induction, that the sequence is strictly increasing.</li>
+        <li>Show, using mathematical induction, that the sequence is bounded above by \(2\).</li>
+        <li>Show that the limit of the sequence exists, and then find \(\lim a_n\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Show that the sequence defined by \(\{2\cos n - \sin n\}\) has a convergent subsequence.
+    </div>
+
+    <div class="question">
+      Show, using the \(\epsilon\)-definition, that the following sequences are Cauchy sequences.
+      <ol class="paren-list">
+        <li>\(\displaystyle \bigg\{\frac{2n + 1}{3n}\bigg\}\)</li>
+        <li>\(\displaystyle \bigg\{\frac{\sin(1)}{2} + \frac{\sin(2)}{4} + \cdots + \frac{\sin(n)}{2^n}\bigg\}\) [<strong>Hint:</strong> You can assume that \(m > n\).]</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Show that if \(\{a_n\}\) is a convergent sequence and \(\{b_n\}\) is a sequence such that \(|a_m - a_n| \geq |b_m - b_n|\) for all \(m, n \in \mathbb{N}\), then \(\{b_n\}\) converges.
+    </div>
+
+    <div class="question">
+      Show that if \(\{a_n\}\) is a Cauchy sequence and \(\{a_{n_k}\}\) is a subsequence of \(\{a_n\}\) such that \(\lim a_{n_k} = L\), then \(\lim a_n = L\).
+    </div>
+
+    <div class="question">
+      Show that if \(\{a_n\}\) is bounded and monotonic, then \(\{a_n\}\) is a Cauchy sequence.
+    </div>
+
+    <div class="question">
+      Prove, using the limit definition, that the following limits hold.
+      <ol class="paren-list" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; list-style-position: inside; padding-left: 0;">
+        <li>\(\displaystyle \lim_{x \to 1} \frac{x^2 - 1}{x - 1} = 2\)</li>
+        <li>\(\displaystyle \lim_{x \to 9} \sqrt{x} = 3\)</li>
+        <li>\(\displaystyle \lim_{x \to -1} x^3 = -1\)</li>
+        <li>\(\displaystyle \lim_{x \to 0} \frac{1}{e^{x^2} - 1} = \infty\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      <ol class="paren-list">
+        <li>Show by means of an example that \(\displaystyle \lim_{x \to a} (f(x) + g(x))\) may exists even though neither \(\displaystyle \lim_{x \to a} f(x)\) or \(\displaystyle \lim_{x \to a} g(x)\) exist.</li>
+        <li>Do the same for \(\displaystyle \lim_{x \to a} f(x)g(x)\).</li>
+      </ol>
+    </div>
+
+    <div class="question">
+      Show, using the limit definition, that if \(\displaystyle \lim_{x \to 0} f(x) = \infty\) and \(\displaystyle \lim_{x \to 0} g(x) = L > 0\), then \(\displaystyle \lim_{x \to 0} f(x)g(x) = \infty\).
+      <p class="no-indent">[<strong>Hint:</strong> Recall that if \(\displaystyle \lim_{x \to 0} g(x) = L > 0\), then there is a neighborhood around \(0\) where \(g(x) > \dfrac{L}{2}\).]</p>
+    </div>
+
+    <div class="question">
+      Consider the function \(f \colon \mathbb{R} \setminus \{0\} \to \mathbb{R}\) defined by \(f(x) = \frac{1}{x}\). Show that \(f(x)\) is continuous at \(x = 1\).
+    </div>
+
+    <div class="question">
+      Let \(f \colon \mathbb{R} \to \mathbb{R}\) be continuous at \(c\). Show that there exist \(M > 0\) and \(\delta > 0\) such that
+      \[
+      |f(x)| < M \qquad \text{whenever} \qquad |x - c| < \delta.
+      \]
+      In other words, \(f\) is bounded on the interval \((c - \delta, c + \delta)\).
+    </div>
+
+    <div class="question">
+      Let \(f \colon \mathbb{R} \to \mathbb{R}\) be continuous at \(c\). Show, using the \(\epsilon, \delta\) definition, that \(f^2\) is continuous at \(c\).
+    </div>
+
+    <div class="question">
+      Show that the functions are uniformly continuous.
+      <ol class="paren-list">
+        <li>\(f \colon [2, 3] \to \mathbb{R}\) defined by \(f(x) = x^2\).</li>
+        <li>\(g \colon [2, 3] \to \mathbb{R}\) defined by \(g(x) = \dfrac{1}{x}\).</li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>
